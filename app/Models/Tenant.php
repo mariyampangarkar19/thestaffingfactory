@@ -44,6 +44,22 @@ class Tenant extends Model
         return $this->status === 'active';
     }
 
+    /**
+     * Optional features an agency can switch on or off in its settings (tenants.settings.features).
+     * Website sign-ups are off unless the agency turns them on: many agencies only import their own list.
+     */
+    public const FEATURES = ['website_signups' => false];
+
+    public function hasFeature(string $feature): bool
+    {
+        return (bool) ($this->settings['features'][$feature] ?? self::FEATURES[$feature] ?? false);
+    }
+
+    public function acceptsWebsiteSignups(): bool
+    {
+        return $this->hasFeature('website_signups');
+    }
+
     /** @return list<string> */
     public function enabledCountryPacks(): array
     {

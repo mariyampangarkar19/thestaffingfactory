@@ -20,7 +20,7 @@ class FreelancerIntakeTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->tenant = $this->createTenant('tsf');
+        $this->tenant = $this->createTenant('tsf', settings: ['features' => ['website_signups' => true]]);
         $this->key = $this->makeKey($this->tenant);
     }
 
@@ -132,6 +132,18 @@ class FreelancerIntakeTest extends TestCase
     public function test_unknown_host_is_not_found(): void
     {
         $this->send($this->payload(), host: 'nobody.staffing.test')->assertNotFound();
+    }
+
+    public function test_signups_are_refused_when_the_agency_has_the_feature_off(): void
+    {
+        $this->createTenant('listonly');
+        $tenant = Tenant::query()->where('slug', 'listonly')->sole();
+        $key = $this->makeKey($tenant);
+
+        $this->send($this->payload(), key: $key, host: 'listonly.staffing.test')
+            ->assertForbidden()
+            ->assertJson(['message' => 'Website sign-ups are turned off for this agency.']);
+        $this->assertSame(0, app(TenantContext::class)->run($tenant, fn () => FreelancerProfile::query()->count()));
     }
 
     public function test_invalid_payload_is_rejected(): void

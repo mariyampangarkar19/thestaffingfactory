@@ -37,10 +37,11 @@ abstract class TestCase extends BaseTestCase
         app(TenantContext::class)->clear();
     }
 
-    protected function createTenant(string $slug = 'tsf', string $status = 'active'): Tenant
+    /** @param array<string, mixed> $settings */
+    protected function createTenant(string $slug = 'tsf', string $status = 'active', array $settings = []): Tenant
     {
         $tenant = Tenant::on('pgsql_platform')->create([
-            'slug' => $slug, 'name' => Str::title($slug), 'status' => $status,
+            'slug' => $slug, 'name' => Str::title($slug), 'status' => $status, 'settings' => $settings,
         ]);
         $tenant->domains()->create(['domain' => "{$slug}.staffing.test", 'is_primary' => true, 'verified_at' => now()]);
 

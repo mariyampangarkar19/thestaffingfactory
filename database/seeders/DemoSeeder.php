@@ -92,6 +92,9 @@ class DemoSeeder extends Seeder
                     'owner_name' => self::STAFF['owner@demo.test'][0],
                     'owner_email' => 'owner@demo.test',
                 ], sendInvite: false);
+
+                // The Staffing Factory receives sign-ups from its WordPress site, so the optional feature is on.
+                $existing->forceFill(['settings' => [...$existing->settings, 'features' => ['website_signups' => true]]])->save();
             } finally {
                 DB::setDefaultConnection($previous);
                 app(TenantContext::class)->clear();

@@ -7,9 +7,14 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function (Request $request) {
-    $adminHost = config('platform.admin_subdomain').'.'.config('platform.base_domain');
+    $base = config('platform.base_domain');
+    $host = $request->getHost();
 
-    return redirect($request->getHost() === $adminHost ? '/platform' : '/portal');
+    return match (true) {
+        $host === config('platform.admin_subdomain').'.'.$base => redirect('/platform'),
+        in_array($host, [$base, 'www.'.$base], true) && config('platform.self_signup') => redirect('/get-started'),
+        default => redirect('/portal'),
+    };
 });
 
 /*

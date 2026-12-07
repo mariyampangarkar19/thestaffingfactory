@@ -5,6 +5,7 @@ namespace App\Filament\Crm\Widgets;
 use App\Enums\FreelancerStatus;
 use App\Filament\Crm\Resources\FreelancerProfiles\FreelancerProfileResource;
 use App\Models\FreelancerProfile;
+use App\Tenancy\TenantContext;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget;
@@ -46,6 +47,8 @@ class PendingRegistrations extends TableWidget
             ->recordUrl(fn (FreelancerProfile $record) => FreelancerProfileResource::getUrl('view', ['record' => $record]))
             ->paginated([5])
             ->emptyStateHeading(__('Nothing waiting'))
-            ->emptyStateDescription(__('New website registrations appear here.'));
+            ->emptyStateDescription(fn () => app(TenantContext::class)->tenant()?->acceptsWebsiteSignups()
+                ? __('New website registrations appear here.')
+                : __('New freelancers you add or import appear here until you approve them.'));
     }
 }

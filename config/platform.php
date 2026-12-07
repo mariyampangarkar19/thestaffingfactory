@@ -41,6 +41,12 @@ return [
      */
     'demo_agency' => env('PLATFORM_DEMO_AGENCY'),
 
+    /*
+     * Lets new agencies sign themselves up at {base_domain}/get-started. Off unless switched on:
+     * every sign-up creates a live agency, so turn it on only when you want public sign-ups (or for a demo).
+     */
+    'self_signup' => (bool) env('PLATFORM_SELF_SIGNUP', false),
+
     'locales' => ['en', 'fr'],
 
     /*
