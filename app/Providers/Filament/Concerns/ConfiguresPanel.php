@@ -51,9 +51,10 @@ trait ConfiguresPanel
     {
         return $panel
             ->viteTheme('resources/css/filament/theme.css')
-            ->font('Roboto', provider: LocalFontProvider::class) // self-hosted in the theme; no third-party font requests
+            ->font('Poppins', provider: LocalFontProvider::class) // self-hosted in the theme; no third-party font requests
             ->colors(['primary' => self::BRAND_TEAL])
             ->darkMode(false)
+            ->sidebarWidth('18rem')
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
             ->favicon(Branding::faviconUrl())
             ->renderHook(PanelsRenderHook::SIMPLE_PAGE_END, fn (): View => view('filament.partials.language-switch'))

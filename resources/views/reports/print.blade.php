@@ -6,9 +6,9 @@
     <meta name="robots" content="noindex">
     <title>{{ $report->title() }} · {{ $agency }}</title>
     <style>
-        @font-face { font-family: Roboto; font-weight: 400; src: url('/fonts/roboto/roboto-latin-400-normal.woff2') format('woff2'); }
-        @font-face { font-family: Roboto; font-weight: 500; src: url('/fonts/roboto/roboto-latin-500-normal.woff2') format('woff2'); }
-        body { font-family: Roboto, Arial, sans-serif; color: #171d1e; margin: 2rem; font-size: 12px; }
+        @font-face { font-family: Poppins; font-weight: 400; src: url('/fonts/poppins/poppins-latin-400-normal.woff2') format('woff2'); }
+        @font-face { font-family: Poppins; font-weight: 500; src: url('/fonts/poppins/poppins-latin-500-normal.woff2') format('woff2'); }
+        body { font-family: Poppins, Arial, sans-serif; color: #171d1e; margin: 2rem; font-size: 12px; }
         header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #1c97a6; padding-bottom: 0.75rem; margin-bottom: 1rem; }
         h1 { font-size: 20px; font-weight: 500; margin: 0; color: #0b2545; }
         .meta { color: #3f484a; }

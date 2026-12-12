@@ -10,12 +10,14 @@
  * To re-brand for another agency, change the --md-* tokens only.
  */
 
-@font-face { font-family: 'Roboto'; font-weight: 400; font-display: swap; src: url('/fonts/roboto/roboto-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Roboto'; font-weight: 500; font-display: swap; src: url('/fonts/roboto/roboto-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Roboto'; font-weight: 700; font-display: swap; src: url('/fonts/roboto/roboto-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Roboto'; font-weight: 400; font-display: swap; src: url('/fonts/roboto/roboto-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: 'Roboto'; font-weight: 500; font-display: swap; src: url('/fonts/roboto/roboto-latin-ext-500-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: 'Roboto'; font-weight: 700; font-display: swap; src: url('/fonts/roboto/roboto-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Poppins'; font-weight: 400; font-display: swap; src: url('/fonts/poppins/poppins-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-weight: 500; font-display: swap; src: url('/fonts/poppins/poppins-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-weight: 600; font-display: swap; src: url('/fonts/poppins/poppins-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-weight: 700; font-display: swap; src: url('/fonts/poppins/poppins-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-weight: 400; font-display: swap; src: url('/fonts/poppins/poppins-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Poppins'; font-weight: 500; font-display: swap; src: url('/fonts/poppins/poppins-latin-ext-500-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Poppins'; font-weight: 600; font-display: swap; src: url('/fonts/poppins/poppins-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Poppins'; font-weight: 700; font-display: swap; src: url('/fonts/poppins/poppins-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 :root {
     /* Colour roles (light scheme) */
@@ -47,9 +49,9 @@
     --md-elevation-2: 0 1px 2px rgb(11 37 69 / 0.12), 0 2px 6px 2px rgb(11 37 69 / 0.08);
 }
 
-/* Typography: Roboto, Material type scale */
+/* Typography: Poppins, Material type scale */
 .fi-body, .fi-body button, .fi-body input, .fi-body select, .fi-body textarea {
-    font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 .fi-body { background-color: var(--md-surface-dim); color: var(--md-on-surface); -webkit-font-smoothing: antialiased; }
 .fi-header-heading { font-size: 1.75rem; line-height: 2.25rem; font-weight: 400; letter-spacing: 0; color: var(--md-on-surface); } /* headline-small+ */
@@ -191,19 +193,19 @@
 .sp-announcement-head span { font-size: 0.8125rem; color: var(--md-on-surface-variant); white-space: nowrap; }
 .sp-announcements p { margin-top: 0.25rem; font-size: 0.875rem; color: var(--md-on-surface-variant); white-space: pre-line; }
 
-/* Freelancer portal on a phone: each table row becomes a card, so nothing scrolls sideways */
+/* Phones (portal and CRM): each table row becomes a card, so nothing scrolls sideways */
 @media (max-width: 640px) {
-    .fi-panel-portal .fi-ta-content-ctn { overflow-x: visible; }
-    .fi-panel-portal .fi-ta-table, .fi-panel-portal .fi-ta-table > tbody { display: block; width: 100%; }
-    .fi-panel-portal .fi-ta-table > thead { display: none; }
-    .fi-panel-portal .fi-ta-table > tbody > .fi-ta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; padding: 0.875rem 1rem; border-bottom: 1px solid var(--md-outline-variant); }
-    .fi-panel-portal .fi-ta-table > tbody > .fi-ta-row > .fi-ta-cell { display: block; padding: 0; width: auto; max-width: 100%; }
-    .fi-panel-portal .fi-ta-table > tbody > .fi-ta-row > .fi-ta-cell:first-child { flex-basis: 100%; }
-    .fi-panel-portal .fi-ta-table > tbody > .fi-ta-row > .fi-ta-cell:has(.fi-ta-actions) { flex-basis: 100%; margin-top: 0.5rem; }
-    .fi-panel-portal .fi-ta-table .fi-ta-text { padding: 0.125rem 0; white-space: normal; }
-    .fi-panel-portal .fi-ta-table .fi-ta-text-item.fi-ta-placeholder, .fi-panel-portal .fi-ta-table .fi-ta-placeholder { display: none; }
-    .fi-panel-portal .fi-ta-actions { justify-content: flex-start; }
-    .fi-panel-portal .fi-ta-actions .fi-btn { width: 100%; min-height: 3rem; }
+    .fi-panel-portal .fi-ta-content-ctn, .fi-panel-crm .fi-ta-content-ctn { overflow-x: visible; }
+    .fi-panel-portal .fi-ta-table, .fi-panel-portal .fi-ta-table > tbody, .fi-panel-crm .fi-ta-table, .fi-panel-portal .fi-ta-table > tbody { display: block; width: 100%; }
+    .fi-panel-portal .fi-ta-table > thead, .fi-panel-crm .fi-ta-table > thead { display: none; }
+    .fi-panel-portal .fi-ta-table > tbody > .fi-ta-row, .fi-panel-crm .fi-ta-table > tbody > .fi-ta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; padding: 0.875rem 1rem; border-bottom: 1px solid var(--md-outline-variant); }
+    .fi-panel-portal .fi-ta-table > tbody > .fi-ta-row > .fi-ta-cell, .fi-panel-crm .fi-ta-table > tbody > .fi-ta-row > .fi-ta-cell { display: block; padding: 0; width: auto; max-width: 100%; }
+    .fi-panel-portal .fi-ta-table > tbody > .fi-ta-row > .fi-ta-cell:first-child, .fi-panel-crm .fi-ta-table > tbody > .fi-ta-row > .fi-ta-cell:first-child { flex-basis: 100%; }
+    .fi-panel-portal .fi-ta-table > tbody > .fi-ta-row > .fi-ta-cell:has(.fi-ta-actions), .fi-panel-crm .fi-ta-table > tbody > .fi-ta-row > .fi-ta-cell:has(.fi-ta-actions) { flex-basis: 100%; margin-top: 0.5rem; }
+    .fi-panel-portal .fi-ta-table .fi-ta-text, .fi-panel-crm .fi-ta-table .fi-ta-text { padding: 0.125rem 0; white-space: normal; }
+    .fi-panel-portal .fi-ta-table .fi-ta-text-item.fi-ta-placeholder, .fi-panel-portal .fi-ta-table .fi-ta-placeholder, .fi-panel-crm .fi-ta-table .fi-ta-text-item.fi-ta-placeholder, .fi-panel-portal .fi-ta-table .fi-ta-placeholder { display: none; }
+    .fi-panel-portal .fi-ta-actions, .fi-panel-crm .fi-ta-actions { justify-content: flex-start; }
+    .fi-panel-portal .fi-ta-actions .fi-btn, .fi-panel-crm .fi-ta-actions .fi-btn { width: 100%; min-height: 3rem; }
 }
 
 /* Product "Powered by" line (name and tagline come from config/branding.php) */
@@ -371,4 +373,37 @@
 @media (max-width: 639px) {
     .sp-next__nudge { grid-template-columns: auto minmax(0, 1fr); }
     .sp-next__nudge-go { grid-column: 1 / -1; justify-self: start; }
+}
+
+/* ---------- Polish: Poppins is wider than Roboto, so tune size, weight and spacing ---------- */
+.fi-body { font-size: 0.9375rem; line-height: 1.5; }
+.fi-header-heading { font-size: 1.625rem; line-height: 2.125rem; font-weight: 600; color: var(--md-secondary); letter-spacing: -0.01em; }
+.fi-header { margin-bottom: 0.25rem; }
+.fi-section-header-heading, .sp-attn__title { font-weight: 600; }
+.sp-today__greeting, .sp-next__day, .sp-auth-aside__title, .fi-simple-header-heading { font-weight: 600; }
+.fi-wi-stats-overview-stat-value, .sp-attn__count { font-weight: 600; }
+.fi-wi-stats-overview-stat { padding: 1.25rem; }
+.fi-ta-cell, .fi-ta-text-item, .fi-ta-text { font-size: 0.875rem; }
+.fi-ta-header-cell { padding-block: 0.75rem; }
+.fi-ta-header-cell-label { font-size: 0.6875rem; }
+.fi-ta-cell:first-child, .fi-ta-header-cell:first-child { padding-inline-start: 1.25rem; }
+.fi-sidebar-item-btn { gap: 0.75rem; padding-inline: 0.875rem; }
+.fi-sidebar-item-label { font-size: 0.875rem; white-space: normal; line-height: 1.25; }
+.fi-sidebar-group-label { font-size: 0.6875rem; }
+.fi-page-main, .fi-main { gap: 1.25rem; }
+.fi-topbar .fi-input-wrp { max-width: 16rem; }
+
+@media (max-width: 640px) {
+    .fi-header-heading { font-size: 1.375rem; line-height: 1.75rem; }
+    .fi-main { padding-inline: 1rem; }
+    .fi-header-actions-ctn, .sp-today__shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; width: 100%; }
+    .fi-header-actions-ctn .fi-btn, .sp-chip { width: 100%; justify-content: center; }
+    .fi-header-actions-ctn .fi-btn { padding-inline: 0.75rem; font-size: 0.8125rem; }
+    .fi-topbar .fi-input-wrp { max-width: none; }
+    .fi-wi-stats-overview-stat-value { font-size: 1.625rem; line-height: 2rem; }
+    .fi-ta-header-toolbar { padding: 0.75rem; }
+}
+@media (max-width: 640px) {
+    .sp-chip { height: auto; min-height: 2.5rem; padding: 0.4rem 0.6rem; font-size: 0.8125rem; line-height: 1.2; text-align: left; justify-content: flex-start; }
+    .fi-ta-header-ctn:empty, .fi-ta-header:empty { display: none; }
 }
