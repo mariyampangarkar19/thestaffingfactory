@@ -6,6 +6,7 @@ use App\Filament\Auth\Login;
 use App\Filament\Portal\Pages\Dashboard;
 use App\Http\Middleware\ResolveTenant;
 use App\Providers\Filament\Concerns\ConfiguresPanel;
+use App\Support\AgencyBranding;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Panel;
 use Filament\PanelProvider;
@@ -32,6 +33,8 @@ class PortalPanelProvider extends PanelProvider
             ->maxContentWidth(Width::FiveExtraLarge)
             ->databaseNotifications()
             ->brandName(fn () => $this->agencyName())
+            ->brandLogo(fn (): ?string => AgencyBranding::logoUrl())
+            ->brandLogoHeight('2rem')
             ->renderHook(PanelsRenderHook::SIDEBAR_FOOTER, fn (): View => view('filament.partials.powered-by'))
             ->discoverPages(in: app_path('Filament/Portal/Pages'), for: 'App\Filament\Portal\Pages')
             ->discoverWidgets(in: app_path('Filament/Portal/Widgets'), for: 'App\Filament\Portal\Widgets')

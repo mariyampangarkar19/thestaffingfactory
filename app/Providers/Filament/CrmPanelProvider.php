@@ -6,6 +6,7 @@ use App\Filament\Auth\Login;
 use App\Filament\Crm\Pages\Dashboard;
 use App\Http\Middleware\ResolveTenant;
 use App\Providers\Filament\Concerns\ConfiguresPanel;
+use App\Support\AgencyBranding;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Navigation\NavigationGroup;
@@ -36,14 +37,13 @@ class CrmPanelProvider extends PanelProvider
                 isRequired: (bool) config('platform.require_staff_mfa'),
             )
             ->brandName(fn () => $this->agencyName())
+            ->brandLogo(fn (): ?string => AgencyBranding::logoUrl())
+            ->brandLogoHeight('2rem')
             ->renderHook(PanelsRenderHook::SIDEBAR_FOOTER, fn (): View => view('filament.partials.powered-by'))
-            ->sidebarWidth('17rem')
+            ->sidebarWidth('15rem')
             ->navigationGroups([
-                NavigationGroup::make(fn () => __('Operations')),
-                NavigationGroup::make(fn () => __('People')),
-                NavigationGroup::make(fn () => __('Finance')),
-                NavigationGroup::make(fn () => __('Records')),
-                NavigationGroup::make(fn () => __('Settings')),
+                NavigationGroup::make(fn () => __('Money')),
+                NavigationGroup::make(fn () => __('Manage')),
             ])
             ->discoverResources(in: app_path('Filament/Crm/Resources'), for: 'App\Filament\Crm\Resources')
             ->discoverPages(in: app_path('Filament/Crm/Pages'), for: 'App\Filament\Crm\Pages')

@@ -24,7 +24,7 @@ class AgencySettings extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-adjustments-horizontal';
 
-    protected static ?int $navigationSort = 90;
+    protected static ?int $navigationSort = 60;
 
     protected static ?string $slug = 'agency-settings';
 
@@ -38,7 +38,7 @@ class AgencySettings extends Page
 
     public static function getNavigationGroup(): string|UnitEnum|null
     {
-        return __('Settings');
+        return __('Manage');
     }
 
     public static function getNavigationLabel(): string

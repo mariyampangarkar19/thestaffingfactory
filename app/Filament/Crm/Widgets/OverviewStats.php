@@ -4,18 +4,12 @@ namespace App\Filament\Crm\Widgets;
 
 use App\Enums\AssignmentStatus;
 use App\Enums\FreelancerStatus;
-use App\Enums\RequestStatus;
-use App\Enums\TimesheetStatus;
 use App\Filament\Crm\Resources\Clients\ClientResource;
 use App\Filament\Crm\Resources\FreelancerProfiles\FreelancerProfileResource;
 use App\Filament\Crm\Resources\Shifts\ShiftResource;
-use App\Filament\Crm\Resources\StaffRequests\StaffRequestResource;
-use App\Filament\Crm\Resources\Timesheets\TimesheetResource;
 use App\Models\Assignment;
 use App\Models\Client;
 use App\Models\FreelancerProfile;
-use App\Models\StaffRequest;
-use App\Models\Timesheet;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 
@@ -46,19 +40,8 @@ class OverviewStats extends StatsOverviewWidget
         }
 
         if ($user->can('requests.view')) {
-            $new = StaffRequest::query()->where('status', RequestStatus::New)->count();
-            $open = StaffRequest::query()->whereIn('status', [RequestStatus::InProgress, RequestStatus::Confirmed])->count();
-            $stats[] = Stat::make(__('New requests'), $new)
-                ->description(trans_choice('{0} None in progress|{1} :count in progress or confirmed|[2,*] :count in progress or confirmed', $open, ['count' => $open]))
-                ->color($new > 0 ? 'warning' : 'gray')
-                ->url(StaffRequestResource::getUrl());
-
             $active = [AssignmentStatus::Assigned, AssignmentStatus::Confirmed];
             $now = now();
-            $stats[] = Stat::make(__('Active assignments'), Assignment::query()->whereIn('status', $active)
-                ->whereHas('shift', fn ($q) => $q->where('starts_at', '<=', $now)->where('ends_at', '>=', $now))->count())
-                ->description(__('On shift right now'))
-                ->url(ShiftResource::getUrl());
             $stats[] = Stat::make(__('Upcoming assignments'), Assignment::query()->whereIn('status', $active)
                 ->whereHas('shift', fn ($q) => $q->where('starts_at', '>', $now))->count())
                 ->url(ShiftResource::getUrl());
@@ -67,13 +50,6 @@ class OverviewStats extends StatsOverviewWidget
                     ->orWhere(fn ($q) => $q->whereIn('status', $active)->whereHas('shift', fn ($s) => $s->where('ends_at', '<', $now))))
                 ->count())
                 ->description(__('All time'));
-        }
-
-        if ($user->can('timesheets.view')) {
-            $pending = Timesheet::query()->where('status', TimesheetStatus::Submitted)->count();
-            $stats[] = Stat::make(__('Timesheets to review'), $pending)
-                ->color($pending > 0 ? 'warning' : 'gray')
-                ->url(TimesheetResource::getUrl());
         }
 
         return $stats;

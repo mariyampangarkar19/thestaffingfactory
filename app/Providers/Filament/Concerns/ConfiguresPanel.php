@@ -8,6 +8,7 @@ use App\Http\Controllers\CompleteTourController;
 use App\Http\Controllers\SwitchLanguageController;
 use App\Http\Middleware\SetDisplayTimezone;
 use App\Http\Middleware\SetLocale;
+use App\Support\AgencyBranding;
 use App\Support\Branding;
 use App\Tenancy\TenantContext;
 use Filament\Actions\Action;
@@ -18,6 +19,7 @@ use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Panel;
+use Filament\Support\Colors\Color;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Contracts\View\View;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -52,7 +54,8 @@ trait ConfiguresPanel
         return $panel
             ->viteTheme('resources/css/filament/theme.css')
             ->font('Poppins', provider: LocalFontProvider::class) // self-hosted in the theme; no third-party font requests
-            ->colors(['primary' => self::BRAND_TEAL])
+            ->colors(fn (): array => ['primary' => ($c = AgencyBranding::color()) ? Color::hex($c) : self::BRAND_TEAL])
+            ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => ($css = AgencyBranding::css()) === '' ? '' : '<style>'.$css.'</style>')
             ->darkMode(false)
             ->sidebarWidth('15rem')
             ->defaultAvatarProvider(InitialsAvatarProvider::class)

@@ -19,7 +19,7 @@ class Calendar extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-calendar-days';
 
-    protected static ?int $navigationSort = 30;
+    protected static ?int $navigationSort = 50;
 
     protected string $view = 'filament.crm.calendar';
 
@@ -33,7 +33,7 @@ class Calendar extends Page
 
     public static function getNavigationGroup(): string|UnitEnum|null
     {
-        return __('Operations');
+        return null;
     }
 
     public static function getNavigationLabel(): string

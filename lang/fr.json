@@ -585,5 +585,7 @@
     "Row :line: no name.": "Ligne :line : pas de nom.",
     "Row :line: \":email\" is not a valid email.": "Ligne :line : « :email » n’est pas un email valide.",
     "How freelancers get in": "Comment les freelances arrivent",
-    ":count colleague invited|:count colleagues invited": ":count collègue invité|:count collègues invités"
+    ":count colleague invited|:count colleagues invited": ":count collègue invité|:count collègues invités",
+    "Money": "Argent",
+    "Manage": "Gérer"
 }

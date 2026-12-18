@@ -26,11 +26,11 @@ class AnnouncementResource extends BaseResource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-megaphone';
 
-    protected static ?int $navigationSort = 30;
+    protected static ?int $navigationSort = 10;
 
     public static function getNavigationGroup(): string|UnitEnum|null
     {
-        return __('People');
+        return __('Manage');
     }
 
     public static function getModelLabel(): string

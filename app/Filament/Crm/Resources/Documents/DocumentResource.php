@@ -29,11 +29,11 @@ class DocumentResource extends BaseResource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-folder-open';
 
-    protected static ?int $navigationSort = 10;
+    protected static ?int $navigationSort = 20;
 
     public static function getNavigationGroup(): string|UnitEnum|null
     {
-        return __('Records');
+        return __('Manage');
     }
 
     public static function getModelLabel(): string

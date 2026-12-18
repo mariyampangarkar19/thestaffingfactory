@@ -7,7 +7,11 @@
 @endphp
 <aside class="sp-auth-aside" aria-label="{{ $agency }}">
     <div class="sp-auth-aside__brand">
-        <span class="sp-auth-aside__mark" aria-hidden="true">{{ mb_strtoupper(mb_substr($agency, 0, 1)) }}</span>
+        @if ($logo = \App\Support\AgencyBranding::logoUrl())
+            <img src="{{ $logo }}" alt="" class="sp-auth-aside__logo">
+        @else
+            <span class="sp-auth-aside__mark" aria-hidden="true">{{ mb_strtoupper(mb_substr($agency, 0, 1)) }}</span>
+        @endif
         <span>{{ $agency }}</span>
     </div>
 
@@ -19,17 +23,6 @@
                 <li>{{ $point }}</li>
             @endforeach
         </ul>
-
-        {{-- A sample shift, so first-time visitors see what the work looks like. --}}
-        <div class="sp-auth-aside__sample" aria-hidden="true">
-            <div class="sp-auth-aside__sample-head">
-                <span>{{ __('Gala dinner') }}</span>
-                <span class="sp-auth-aside__pill">{{ __('Confirmed') }}</span>
-            </div>
-            <p>{{ __('Saturday') }} · 17:00 – 23:00 · Bonanjo, Douala</p>
-            <div class="sp-auth-aside__bar"><i style="width:100%"></i></div>
-            <p class="sp-auth-aside__muted">{{ $portal ? __('Waiter · 7 h 30 · paid by mobile money') : __('Waiters 3 / 3 · Hostesses 2 / 2') }}</p>
-        </div>
     </div>
 
     @if (\App\Support\Branding::showPoweredBy())

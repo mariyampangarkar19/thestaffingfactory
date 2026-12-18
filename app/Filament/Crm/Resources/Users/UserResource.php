@@ -26,13 +26,13 @@ class UserResource extends BaseResource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-user-group';
 
-    protected static ?int $navigationSort = 20;
+    protected static ?int $navigationSort = 40;
 
     protected static ?string $slug = 'team';
 
     public static function getNavigationGroup(): string|UnitEnum|null
     {
-        return __('Settings');
+        return __('Manage');
     }
 
     public static function getModelLabel(): string

@@ -41,11 +41,11 @@ class ShiftResource extends BaseResource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-clock';
 
-    protected static ?int $navigationSort = 20;
+    protected static ?int $navigationSort = 40;
 
     public static function getNavigationGroup(): string|UnitEnum|null
     {
-        return __('Operations');
+        return null;
     }
 
     public static function getModelLabel(): string
@@ -100,7 +100,7 @@ class ShiftResource extends BaseResource
             $withRequest ? TextColumn::make('staffRequest.reference')->label(__('Request'))
                 ->description(fn (Shift $record) => $record->staffRequest->client->company_name)->searchable() : null,
             TextColumn::make('position')->label(__('Position'))->formatStateUsing(fn (Shift $record) => $record->position->jobRole->name()),
-            TextColumn::make('location')->label(__('Location'))->limit(30)->placeholder('—')->toggleable(),
+            TextColumn::make('location')->label(__('Location'))->limit(30)->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
             TextColumn::make('staffed_count')->label(__('Staffed'))
                 ->formatStateUsing(fn (Shift $record) => $record->staffed_count.' / '.$record->headcount)
                 ->badge()->color(fn (Shift $record) => $record->staffed_count >= $record->headcount ? 'success' : 'warning'),

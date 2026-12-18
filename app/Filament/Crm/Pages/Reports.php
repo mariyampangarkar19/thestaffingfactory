@@ -17,7 +17,7 @@ class Reports extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-chart-bar';
 
-    protected static ?int $navigationSort = 20;
+    protected static ?int $navigationSort = 30;
 
     protected string $view = 'filament.crm.reports';
 
@@ -32,7 +32,7 @@ class Reports extends Page
 
     public static function getNavigationGroup(): string|UnitEnum|null
     {
-        return __('Records');
+        return __('Manage');
     }
 
     public static function getNavigationLabel(): string

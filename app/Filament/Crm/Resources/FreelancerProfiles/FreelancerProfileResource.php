@@ -45,7 +45,7 @@ class FreelancerProfileResource extends BaseResource
 
     public static function getNavigationGroup(): string|UnitEnum|null
     {
-        return __('People');
+        return null;
     }
 
     public static function getModelLabel(): string
@@ -179,11 +179,11 @@ class FreelancerProfileResource extends BaseResource
                 TextColumn::make('quiz')->label(__('Quiz'))->badge()
                     ->state(fn (FreelancerProfile $record) => self::quizLabel($record))
                     ->color(fn (FreelancerProfile $record) => $record->latestQuizResult?->passed ? 'success' : 'danger')
-                    ->placeholder(__('Not taken')),
-                TextColumn::make('availability_status')->label(__('Availability'))->badge()->toggleable(),
+                    ->placeholder(__('Not taken'))->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('availability_status')->label(__('Availability'))->badge()->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('status')->label(__('Status'))->badge(),
                 TextColumn::make('source')->label(__('Source'))->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('created_at')->label(__('Signed up'))->date()->sortable(),
+                TextColumn::make('created_at')->label(__('Signed up'))->date()->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 SelectFilter::make('status')->label(__('Status'))->options(FreelancerStatus::class),
@@ -194,7 +194,7 @@ class FreelancerProfileResource extends BaseResource
                     ->options(fn () => FreelancerProfile::query()->whereNotNull('city')->distinct()->orderBy('city')->limit(200)->pluck('city', 'city')->all()),
                 TrashedFilter::make(),
             ])
-            ->recordActions([ViewAction::make(), EditAction::make()])
+            ->recordActions([ViewAction::make()->iconButton(), EditAction::make()->iconButton()])
             ->emptyStateHeading(__('No freelancers yet'))
             ->emptyStateDescription(__('New website registrations appear here.'));
         // No bulk delete: removing personal data is a deliberate, logged action on one record.

@@ -43,13 +43,13 @@ class StaffRequestResource extends BaseResource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-inbox-arrow-down';
 
-    protected static ?int $navigationSort = 10;
+    protected static ?int $navigationSort = 30;
 
     protected static ?string $recordTitleAttribute = 'reference';
 
     public static function getNavigationGroup(): string|UnitEnum|null
     {
-        return __('Operations');
+        return null;
     }
 
     public static function getModelLabel(): string
@@ -137,7 +137,7 @@ class StaffRequestResource extends BaseResource
                 TextColumn::make('client.company_name')->label(__('Customer'))->searchable(),
                 TextColumn::make('title')->label(__('Title'))->searchable()->limit(40),
                 TextColumn::make('starts_on')->label(__('Start date'))->date()->sortable()->placeholder('—'),
-                TextColumn::make('operator.name')->label(__('Operator'))->placeholder(__('Not assigned')),
+                TextColumn::make('operator.name')->label(__('Operator'))->placeholder(__('Not assigned'))->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('status')->label(__('Status'))->badge(),
                 TextColumn::make('channel')->label(__('Received by'))->badge()->toggleable(isToggledHiddenByDefault: true),
             ])
@@ -146,7 +146,7 @@ class StaffRequestResource extends BaseResource
                 SelectFilter::make('assigned_to')->label(__('Operator'))
                     ->options(fn () => User::role(Role::staffValues())->orderBy('name')->pluck('name', 'id')),
             ])
-            ->recordActions([ViewAction::make(), EditAction::make()])
+            ->recordActions([ViewAction::make()->iconButton(), EditAction::make()->iconButton()])
             ->emptyStateHeading(__('No staffing requests yet'))
             ->emptyStateDescription(__('Requests from the website form appear here automatically.'));
     }

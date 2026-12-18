@@ -38,7 +38,7 @@ class ClientResource extends BaseResource
 
     public static function getNavigationGroup(): string|UnitEnum|null
     {
-        return __('People');
+        return null;
     }
 
     public static function getModelLabel(): string
@@ -94,18 +94,18 @@ class ClientResource extends BaseResource
             ->defaultSort('created_at', 'desc')
             ->columns([
                 TextColumn::make('company_name')->label(__('Company name'))->searchable()->sortable()->weight('medium'),
-                TextColumn::make('sector')->label(__('Sector'))->placeholder('—')->toggleable(),
+                TextColumn::make('sector')->label(__('Sector'))->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('city')->label(__('City'))->searchable()->placeholder('—'),
-                TextColumn::make('phone')->label(__('Phone'))->searchable()->placeholder('—'),
+                TextColumn::make('phone')->label(__('Phone'))->searchable()->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('staff_requests_count')->counts('staffRequests')->label(__('Requests'))->alignEnd(),
                 TextColumn::make('status')->label(__('Status'))->badge(),
-                TextColumn::make('created_at')->label(__('Added'))->date()->sortable()->toggleable(),
+                TextColumn::make('created_at')->label(__('Added'))->date()->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 SelectFilter::make('status')->label(__('Status'))->options(ClientStatus::class),
                 TrashedFilter::make(),
             ])
-            ->recordActions([ViewAction::make(), EditAction::make()])
+            ->recordActions([ViewAction::make()->iconButton(), EditAction::make()->iconButton()])
             ->emptyStateHeading(__('No customers yet'))
             ->emptyStateDescription(__('Customers are added here or arrive with a website request.'));
     }

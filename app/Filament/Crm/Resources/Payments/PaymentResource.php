@@ -47,7 +47,7 @@ class PaymentResource extends BaseResource
 
     public static function getNavigationGroup(): string|UnitEnum|null
     {
-        return __('Finance');
+        return __('Money');
     }
 
     public static function getModelLabel(): string
@@ -94,7 +94,7 @@ class PaymentResource extends BaseResource
                     ->description(fn (Payment $record) => $record->period_end ? __('to :date', ['date' => $record->period_end->translatedFormat('j M Y')]) : null),
                 TextColumn::make('amount')->label(__('Amount'))->money(fn (Payment $record) => $record->currency)->alignEnd(),
                 TextColumn::make('status')->label(__('Status'))->badge(),
-                TextColumn::make('method')->label(__('Method'))->formatStateUsing(fn (?string $state) => self::methods()[$state] ?? $state)->placeholder('—')->toggleable(),
+                TextColumn::make('method')->label(__('Method'))->formatStateUsing(fn (?string $state) => self::methods()[$state] ?? $state)->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('paid_at')->label(__('Paid on'))->date()->placeholder('—')->sortable(),
             ])
             ->filters([SelectFilter::make('status')->label(__('Status'))->options(PaymentStatus::class)])

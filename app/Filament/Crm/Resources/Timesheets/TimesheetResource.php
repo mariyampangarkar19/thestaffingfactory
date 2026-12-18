@@ -32,7 +32,7 @@ class TimesheetResource extends BaseResource
 
     public static function getNavigationGroup(): string|UnitEnum|null
     {
-        return __('Finance');
+        return __('Money');
     }
 
     public static function getModelLabel(): string
@@ -81,13 +81,13 @@ class TimesheetResource extends BaseResource
                     ->description(fn (Timesheet $record) => $record->assignment->shift->position->jobRole->name()
                         .' · '.$record->assignment->shift->staffRequest->client->company_name),
                 TextColumn::make('started_at')->label(__('Worked'))->dateTime('H:i')
-                    ->description(fn (Timesheet $record) => __('until :time', ['time' => $record->ended_at->timezone(FilamentTimezone::get())->format('H:i')])),
+                    ->description(fn (Timesheet $record) => __('until :time', ['time' => $record->ended_at->timezone(FilamentTimezone::get())->format('H:i')]))->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('submitted_minutes')->label(__('Hours submitted'))->alignEnd()
                     ->formatStateUsing(fn (int $state) => Duration::format($state)),
                 TextColumn::make('approved_minutes')->label(__('Hours approved'))->alignEnd()->placeholder('—')
                     ->formatStateUsing(fn (?int $state) => Duration::format($state)),
                 TextColumn::make('status')->label(__('Status'))->badge(),
-                TextColumn::make('freelancer_note')->label(__('Freelancer note'))->limit(40)->placeholder('—')->toggleable(),
+                TextColumn::make('freelancer_note')->label(__('Freelancer note'))->limit(40)->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('review_note')->label(__('Review note'))->limit(40)->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('reviewer.name')->label(__('Reviewed by'))->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
             ])

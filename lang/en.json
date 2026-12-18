@@ -585,5 +585,7 @@
     "Row :line: no name.": "Row :line: no name.",
     "Row :line: \":email\" is not a valid email.": "Row :line: \":email\" is not a valid email.",
     "How freelancers get in": "How freelancers get in",
-    ":count colleague invited|:count colleagues invited": ":count colleague invited|:count colleagues invited"
+    ":count colleague invited|:count colleagues invited": ":count colleague invited|:count colleagues invited",
+    "Money": "Money",
+    "Manage": "Manage"
 }

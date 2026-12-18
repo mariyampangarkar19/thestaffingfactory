@@ -59,6 +59,7 @@ class DemoSeeder extends Seeder
         }
 
         $this->call(RolesAndPermissionsSeeder::class);
+        $this->call(DemoSecondAgencySeeder::class);
 
         $tenant = $this->agency();
 

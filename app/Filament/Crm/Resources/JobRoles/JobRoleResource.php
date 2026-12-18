@@ -29,11 +29,11 @@ class JobRoleResource extends BaseResource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-briefcase';
 
-    protected static ?int $navigationSort = 10;
+    protected static ?int $navigationSort = 50;
 
     public static function getNavigationGroup(): string|UnitEnum|null
     {
-        return __('Settings');
+        return __('Manage');
     }
 
     public static function getModelLabel(): string
