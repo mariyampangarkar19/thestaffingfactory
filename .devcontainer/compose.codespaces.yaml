@@ -4,5 +4,6 @@ services:
     environment:
       APP_URL: ${DEMO_URL}
       PLATFORM_DEMO_AGENCY: tsf
+      PLATFORM_SELF_SIGNUP: "true"   # demo only: lets you try the new-agency sign-up at /get-started
       TRUSTED_PROXIES: "*"          # requests arrive through GitHub's port forwarding
       SESSION_SECURE_COOKIE: "true"

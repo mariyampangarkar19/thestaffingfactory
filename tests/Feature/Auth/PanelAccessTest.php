@@ -16,7 +16,7 @@ class PanelAccessTest extends TestCase
 
     public function test_unknown_and_suspended_agencies_are_not_found(): void
     {
-        $this->get('http://nobody.staffing.test/crm/login')->assertNotFound();
+        $this->get('http://staffing.test/nobody/crm/login')->assertNotFound();
 
         $suspended = $this->createTenant('gone', status: 'suspended');
         $this->get($this->tenantUrl($suspended, 'crm/login'))->assertNotFound();

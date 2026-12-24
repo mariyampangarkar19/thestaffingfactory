@@ -25,7 +25,7 @@ class PortalPanelProvider extends PanelProvider
     {
         return $this->configure($panel, ResolveTenant::class)
             ->id('portal')
-            ->path('portal')
+            ->path('{workspace}/portal')
             ->authGuard('web')
             ->login(Login::class)
             ->passwordReset()

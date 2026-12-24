@@ -65,6 +65,6 @@ abstract class TestCase extends BaseTestCase
 
     protected function tenantUrl(Tenant $tenant, string $path): string
     {
-        return "http://{$tenant->slug}.staffing.test/".ltrim($path, '/');
+        return "http://app.staffing.test/{$tenant->slug}/".ltrim($path, '/');
     }
 }

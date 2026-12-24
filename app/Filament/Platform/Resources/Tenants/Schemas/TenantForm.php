@@ -21,10 +21,10 @@ class TenantForm
                     ->required()
                     ->maxLength(63)
                     ->regex('/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/')
-                    ->notIn([config('platform.admin_subdomain'), 'www', 'api', 'mail'])
+                    ->notIn(\App\Actions\Platform\RegisterAgency::RESERVED_SLUGS)
                     ->unique(ignoreRecord: true)
                     ->disabledOn('edit')
-                    ->helperText('Becomes {slug}.'.config('platform.base_domain').'. Cannot be changed later.'),
+                    ->helperText('The workspace address: '.rtrim(url('/'), '/').'/{slug}. Cannot be changed later.'),
                 Select::make('country_code')->options($countries)->required()->default('CM'),
                 Select::make('default_locale')->options(['fr' => 'Français', 'en' => 'English'])->required()->default('fr'),
                 Select::make('status')->options(['active' => 'Active', 'suspended' => 'Suspended', 'closed' => 'Closed'])->default('active')->required(),

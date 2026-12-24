@@ -30,7 +30,7 @@ final class RegisterAgency
     ];
 
     /** Addresses an agency may not take. */
-    public const RESERVED_SLUGS = ['admin', 'api', 'app', 'www', 'mail', 'platform', 'signup', 'help', 'support', 'status', 'opopo'];
+    public const RESERVED_SLUGS = ['admin', 'api', 'app', 'www', 'mail', 'platform', 'signup', 'help', 'support', 'status', 'opopo', 'get-started', 'up', 'livewire', 'crm', 'portal', 'home', 'login', 'logout', 'storage', 'build', 'fonts', 'brand', 'docs', 'documents', 'vendor'];
 
     public function __construct(private readonly ProvisionTenant $provision, private readonly CreateStaffMember $staff) {}
 

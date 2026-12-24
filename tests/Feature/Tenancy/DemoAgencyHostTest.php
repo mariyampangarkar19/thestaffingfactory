@@ -5,41 +5,59 @@ namespace Tests\Feature\Tenancy;
 use Tests\TestCase;
 
 /**
- * Demo hosting with a single address (GitHub Codespaces) may serve one named agency on any host, never in production.
+ * The workspace is read from the address (/tsf/crm), so it works on any host, including a single demo address
+ * (GitHub Codespaces). PLATFORM_DEMO_AGENCY only decides where the bare address sends people, never in production.
  */
 class DemoAgencyHostTest extends TestCase
 {
-    private const DEMO_HOST = 'http://fuzzy-space-8000.app.github.dev/crm/login';
+    private const DEMO_HOST = 'http://fuzzy-space-8000.app.github.dev';
 
-    public function test_unknown_host_is_not_found_by_default(): void
-    {
-        $this->createTenant('tsf');
-
-        $this->get(self::DEMO_HOST)->assertNotFound();
-    }
-
-    public function test_named_demo_agency_is_served_on_any_host(): void
+    public function test_workspace_in_the_address_is_served_on_any_host(): void
     {
         $tenant = $this->createTenant('tsf');
-        config(['platform.demo_agency' => 'tsf']);
 
-        $this->get(self::DEMO_HOST)->assertOk()->assertSee($tenant->name);
+        $this->get(self::DEMO_HOST.'/tsf/crm/login')->assertOk()->assertSee($tenant->name);
     }
 
-    public function test_demo_agency_setting_is_ignored_in_production(): void
+    public function test_unknown_workspace_is_not_found(): void
     {
         $this->createTenant('tsf');
-        config(['platform.demo_agency' => 'tsf']);
-        $this->app['env'] = 'production';
 
-        $this->get(self::DEMO_HOST)->assertNotFound();
+        $this->get(self::DEMO_HOST.'/nobody/crm/login')->assertNotFound();
     }
 
-    public function test_suspended_demo_agency_is_not_served(): void
+    public function test_suspended_workspace_is_not_served(): void
     {
         $this->createTenant('tsf', 'suspended');
-        config(['platform.demo_agency' => 'tsf']);
 
-        $this->get(self::DEMO_HOST)->assertNotFound();
+        $this->get(self::DEMO_HOST.'/tsf/crm/login')->assertNotFound();
+    }
+
+    public function test_bare_address_sends_visitors_to_the_named_demo_workspace(): void
+    {
+        $this->createTenant('tsf');
+        config(['platform.demo_agency' => 'tsf', 'platform.self_signup' => false]);
+
+        $this->get(self::DEMO_HOST.'/')->assertRedirect('/tsf/home');
+    }
+
+    public function test_demo_workspace_setting_is_ignored_in_production(): void
+    {
+        $this->createTenant('tsf');
+        config(['platform.demo_agency' => 'tsf', 'platform.self_signup' => false]);
+        $this->app['env'] = 'production';
+
+        $this->get(self::DEMO_HOST.'/')->assertNotFound();
+    }
+
+    public function test_home_sends_each_role_to_its_own_screen(): void
+    {
+        $tenant = $this->createTenant('tsf');
+        $staff = $this->createUser($tenant, 'staff');
+        $freelancer = $this->createUser($tenant, 'freelancer');
+
+        $this->get($this->tenantUrl($tenant, 'home'))->assertRedirectContains('/tsf/crm/login');
+        $this->actingAs($staff)->get($this->tenantUrl($tenant, 'home'))->assertRedirectContains('/tsf/crm');
+        $this->actingAs($freelancer)->get($this->tenantUrl($tenant, 'home'))->assertRedirectContains('/tsf/portal');
     }
 }

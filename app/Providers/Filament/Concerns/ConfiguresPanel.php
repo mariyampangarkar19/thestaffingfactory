@@ -65,7 +65,12 @@ trait ConfiguresPanel
             ->renderHook(PanelsRenderHook::SIMPLE_PAGE_END, fn (): View => view('filament.partials.powered-by'))
             ->renderHook(PanelsRenderHook::SIMPLE_LAYOUT_START, fn (): View => view('filament.partials.auth-aside'), scopes: self::AUTH_PAGES)
             ->renderHook(PanelsRenderHook::USER_MENU_BEFORE, fn (): View => view('filament.partials.language-switch'))
-            ->routes(fn () => Route::post('language/{locale}', SwitchLanguageController::class)->name('language')->middleware('throttle:30,1'))
+            ->routes(function (): void {
+                Route::post('language/{locale}', SwitchLanguageController::class)->name('language')->middleware('throttle:30,1');
+                // Filament builds the panel's home address from this route when there is one. Without it the address
+                // would contain the raw {workspace} placeholder instead of the agency's name.
+                Route::get('start', fn () => redirect()->route('filament.'.filament()->getCurrentPanel()->getId().'.pages.dashboard'))->name('home');
+            })
             ->authenticatedRoutes(fn () => Route::post('tour/done', CompleteTourController::class)->name('tour.done')->middleware('throttle:30,1'))
             ->renderHook(PanelsRenderHook::BODY_END, fn (): View => view('filament.partials.welcome-tour'))
             ->userMenuItems([

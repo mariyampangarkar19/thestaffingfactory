@@ -27,7 +27,7 @@ class CrmPanelProvider extends PanelProvider
         return $this->configure($panel, ResolveTenant::class)
             ->default()
             ->id('crm')
-            ->path('crm')
+            ->path('{workspace}/crm')
             ->authGuard('web')
             ->login(Login::class)
             ->passwordReset()

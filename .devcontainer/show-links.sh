@@ -5,8 +5,9 @@ if [ -f /tmp/opopo-demo.url ] && curl -fsS -o /dev/null "http://localhost:8000/u
     echo
     echo "=============================================="
     echo " OPOPO demo is running"
-    echo "   Agency CRM:        $url/crm"
-    echo "   Freelancer portal: $url/portal"
+    echo "   New agency sign-up: $url/get-started"
+    echo "   Agency CRM:        $url/tsf/crm"
+    echo "   Freelancer portal: $url/tsf/portal"
     echo "   Password for every demo login: Demo-Agency-2026"
     echo "=============================================="
 else

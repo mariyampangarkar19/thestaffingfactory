@@ -7,11 +7,11 @@
                           │  signed POST /api/v1/intake/*                 │
                           ▼                                               ▼
   ┌──────────────────────────── Laravel app (one codebase) ─────────────────────────────┐
-  │  host → agency (ResolveTenant)                                                       │
+  │  /{workspace} in the address → agency (ResolveTenant); API calls use the host        │
   │                                                                                      │
   │  admin.<platform>/platform   Super-admin panel   (guard: platform, DB role: platform)│
-  │  <agency>.<platform>/crm     Agency CRM          (guard: web, staff roles, MFA)      │
-  │  <agency>.<platform>/portal  Freelancer portal   (guard: web, freelancer role)       │
+  │  <platform>/<agency>/crm     Agency CRM          (guard: web, staff roles, MFA)      │
+  │  <platform>/<agency>/portal  Freelancer portal   (guard: web, freelancer role)       │
   │  <agency>.<platform>/api/v1  Integration API     (HMAC keys per agency)             │
   │                                                                                      │
   │  Queue workers (emails, imports, exports) re-enter the agency from the job payload   │

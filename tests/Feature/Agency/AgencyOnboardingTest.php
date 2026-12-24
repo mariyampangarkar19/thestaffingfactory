@@ -102,7 +102,7 @@ class AgencyOnboardingTest extends TestCase
             $this->assertTrue(User::query()->where('email', 'paul@lumiere.cm')->sole()->hasRole('manager'));
         });
 
-        $this->get('http://lumiere.staffing.test/crm/login')->assertOk();
+        $this->get('http://staffing.test/lumiere/crm/login')->assertOk();
     }
 
     public function test_signup_page_only_on_the_main_address_and_only_when_switched_on(): void
@@ -110,7 +110,6 @@ class AgencyOnboardingTest extends TestCase
         $this->createTenant('acme');
         config(['platform.self_signup' => true]);
         $this->get('http://staffing.test/get-started/agency')->assertOk()->assertSee('Create your agency workspace');
-        $this->get('http://acme.staffing.test/get-started/agency')->assertNotFound();
 
         config(['platform.self_signup' => false]);
         $this->get('http://staffing.test/get-started/agency')->assertNotFound();

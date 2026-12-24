@@ -7,7 +7,7 @@
     $rows = [
         __('Owner') => trim(($data['owner_name'] ?? '').' · '.($data['owner_email'] ?? ''), ' ·'),
         __('Agency name') => $data['agency_name'] ?? '',
-        __('Your address') => filled($data['slug'] ?? null) ? $data['slug'].'.'.$base : '',
+        __('Your address') => filled($data['slug'] ?? null) ? rtrim(preg_replace('#^https?://#', '', url('/')), '/').'/'.$data['slug'] : '',
         __('Country') => trim(($data['country_code'] ?? '').' · '.($data['city'] ?? ''), ' ·'),
         __('Currency') => $data['currency'] ?? '',
         __('How freelancers get in') => collect($data['people_sources'] ?? [])->map(fn ($s) => $sources[$s] ?? $s)->implode(', '),

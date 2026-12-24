@@ -60,23 +60,21 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
     }
 
     /**
-     * Reset links point at the agency's own domain and the right panel (CRM for staff, portal for freelancers).
+     * Reset links point at the agency's own workspace and the right panel (CRM for staff, portal for freelancers).
      */
     public function sendPasswordResetNotification($token): void
     {
         $panel = Filament::getPanel($this->hasAnyRole(Role::staffValues()) ? 'crm' : 'portal');
-        $domain = $this->tenant()->first()?->domains()->where('is_primary', true)->value('domain');
-        $appUrl = parse_url((string) config('app.url'));
-        $scheme = app()->isProduction() ? 'https' : ($appUrl['scheme'] ?? 'http');
-        $port = isset($appUrl['port']) && ! app()->isProduction() ? ':'.$appUrl['port'] : '';
+        $slug = $this->tenant()->first()?->slug;
+        $previous = URL::getDefaultParameters()['workspace'] ?? null;
 
-        URL::forceRootUrl($domain ? "{$scheme}://{$domain}{$port}" : null);
+        URL::defaults(['workspace' => $slug]);
 
         try {
             $notification = new ResetPassword($token);
             $notification->url = $panel->getResetPasswordUrl($token, $this);
         } finally {
-            URL::forceRootUrl(null);
+            URL::defaults(['workspace' => $previous]);
         }
 
         $this->notify($notification);

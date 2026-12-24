@@ -27,7 +27,7 @@ class CreateTenant extends Command
             'default_locale' => (string) $this->option('locale'),
         ], sendInvite: ! $this->option('no-invite'));
 
-        $this->info("Agency {$tenant->name} created at {$tenant->slug}.".config('platform.base_domain'));
+        $this->info("Agency {$tenant->name} created at ".url('/'.$tenant->slug));
 
         return self::SUCCESS;
     }

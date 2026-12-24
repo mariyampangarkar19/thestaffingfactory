@@ -112,8 +112,6 @@ class AgencySignup extends SimplePage
 
     private function agencyStep(): Step
     {
-        $base = (string) config('platform.base_domain');
-
         return Step::make(__('Your agency'))
             ->icon('heroicon-o-building-office-2')
             ->schema([
@@ -126,7 +124,7 @@ class AgencySignup extends SimplePage
                             }
                         }),
                     TextInput::make('slug')->label(__('Your address'))->required()
-                        ->prefix('https://')->suffix('.'.$base)
+                        ->prefix(preg_replace('#^https?://#', '', rtrim(url('/'), '/')).'/')
                         ->minLength(3)->maxLength(40)
                         ->regex('/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/')
                         ->notIn(RegisterAgency::RESERVED_SLUGS)

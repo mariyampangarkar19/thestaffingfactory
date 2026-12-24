@@ -5,7 +5,7 @@ The product name, tagline, logo and favicon are set in `config/branding.php` onl
 Multi-agency staffing CRM and freelancer portal. First agency: **The Staffing Factory** (Cameroon). Built to be leased to other recruitment agencies as SaaS.
 
 - **Stack:** PHP 8.4 · Laravel 13 · Filament 5 · PostgreSQL 16 · Redis
-- **Panels:** `/platform` super-admin · `/crm` agency staff · `/portal` freelancers · `/api/v1` integrations
+- **Panels:** `/platform` super-admin · `/{workspace}/crm` agency staff · `/{workspace}/portal` freelancers · `/{workspace}/home` sends each person to the right one · `/api/v1` integrations
 - **Languages:** French and English
 
 Read first: [architecture](docs/architecture.md) · [roadmap](docs/roadmap.md) · [security](docs/security.md) · [decisions](docs/adr)
@@ -18,7 +18,7 @@ Requirement: Docker Desktop. Nothing else to install.
 docker compose --profile app up -d --build     # first run takes a few minutes
 ```
 
-Open **http://tsf.localhost:8000/crm** (agency) or **http://tsf.localhost:8000/portal** (freelancer). Emails the app sends
+Open **http://localhost:8000/tsf/crm** (agency) or **http://localhost:8000/tsf/portal** (freelancer). Each agency is a workspace named in the address (`/tsf/...`). Emails the app sends
 (invitations, password links) appear at http://localhost:8025.
 
 | Sign in as | Email | Sees |
@@ -35,7 +35,7 @@ Password for all of them: the value of `DEMO_PASSWORD` in `.env.example`. Start 
 
 ## Share a demo link from GitHub (Codespaces)
 
-For client walkthroughs before hosting exists. On GitHub: **Code > Codespaces > Create codespace on main**. The first start builds everything (about 10 minutes); run `bash .devcontainer/show-links.sh` in the terminal to see the links (or progress), for example `https://<name>-8000.app.github.dev/crm`. Port 8000 is made public so anyone with the link can open it, using the demo logins above.
+For client walkthroughs before hosting exists. On GitHub: **Code > Codespaces > Create codespace on main**. The first start builds everything (about 10 minutes); run `bash .devcontainer/show-links.sh` in the terminal to see the links (or progress), for example `https://<name>-8000.app.github.dev/tsf/crm`. The new-agency sign-up is at `/get-started`. Port 8000 is made public so anyone with the link can open it, using the demo logins above.
 
 The link works only while the codespace is running: it stops after 30 minutes without use (raise the idle timeout in GitHub settings, up to 4 hours) and starts again from GitHub with the same address. Stop it after a demo. Demo data only: never put real people's data in a codespace.
 
@@ -53,13 +53,13 @@ composer migrate-owner               # migrate as the owner role, seed roles, ru
 php artisan db:seed --class=DemoSeeder    # optional: demo agency "tsf" with sample data
 
 # Hosts: agencies are found by host name. Add to /etc/hosts:
-#   127.0.0.1 admin.staffing.test tsf.staffing.test
+#   127.0.0.1 admin.staffing.test staffing.test
 php artisan platform:create-admin you@example.com
 php artisan queue:work &             # sends set-password emails (see Mailpit)
 php artisan serve --host=0.0.0.0
 ```
 
-Then open `http://tsf.staffing.test:8000/crm` (agency), `http://tsf.staffing.test:8000/portal` (freelancer) or
+Then open `http://staffing.test:8000/tsf/crm` (agency), `http://staffing.test:8000/tsf/portal` (freelancer) or
 `http://admin.staffing.test:8000/platform` (super-admin). To create a real agency instead of the demo one:
 `php artisan platform:create-tenant tsf "The Staffing Factory" owner@example.com --owner-name="Owner"`.
 
