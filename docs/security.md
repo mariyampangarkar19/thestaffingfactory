@@ -33,7 +33,7 @@ What is in place now, and what each milestone adds. Not legal advice; the client
 - **The agency context is cleared at the end of every request and job**, so long-running workers cannot carry one agency into the next request.
 - Audit log entries are written for approvals, status changes, assignments, timesheet decisions, payments, uploads, downloads, exports and team changes.
 
-Still open, tracked for the security audit (quote section 6): strict Content-Security-Policy with nonces, virus scanning of uploads, audit log viewer, data export and erasure tools, rate limits per account on portal actions, Larastan blocking in CI.
+Still open, tracked for the security audit (section 6): strict Content-Security-Policy with nonces, virus scanning of uploads, audit log viewer, data export and erasure tools, rate limits per account on portal actions, Larastan blocking in CI.
 
 ## Added later
 

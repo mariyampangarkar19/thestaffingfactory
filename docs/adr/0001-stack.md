@@ -4,7 +4,7 @@ Status: accepted (13 Nov 2026)
 
 ## Context
 
-- Budget: USD 3,000 (AED 11,000) for five milestones, one developer, and the client wants the source code and to be able to hire someone else later.
+- Small budget, one developer, and the client wants the source code and to be able to hire someone else later.
 - Product: agency CRM, mobile-first freelancer portal, super-admin for a multi-agency SaaS, French and English.
 - The client already runs WordPress (PHP). The October proposal named Laravel + PostgreSQL.
 - Users are mostly on phones on mobile data in Cameroon, so pages must be light.

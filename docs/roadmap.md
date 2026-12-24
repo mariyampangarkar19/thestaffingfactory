@@ -1,18 +1,16 @@
 # Phase 2 roadmap
 
-Agreed with the client on 8 Nov 2026: **AED 11,000 (USD 3,000)**, five milestones of the scope below. Work on each milestone starts when its payment is received. Anything not listed here goes through a change request.
+**In scope:** the agency CRM and freelancer portal, **without a hirer portal**, plus packaging as a multi-agency SaaS. French and English throughout.
 
-**In scope:** the agency CRM and freelancer portal from the competing quote (Trater, Oct 2026), **without a hirer portal**, plus packaging as a multi-agency SaaS that can be leased worldwide. French and English throughout.
-
-**Out of scope (change request if wanted):** hirer/client logins and portal, company verification (KYB), quotes and invoices sent to hirers, e-signature of contracts, online card/mobile-money payments, native mobile apps, country packs other than Cameroon (paid add-ons, e.g. UAE WPS/visa).
+**Out of scope:** hirer/client logins and portal, company verification (KYB), quotes and invoices sent to hirers, e-signature of contracts, online card/mobile-money payments, native mobile apps, country packs other than Cameroon.
 
 ## Status on 17 Nov 2026: first working build
 
-Delivery follows the sections of the Trater quote. Sections 1 and 2 (the "main platform modules") are built and run locally with demo data; see the README, "Try it with demo data".
+Sections 1 and 2 (the "main platform modules") are built and run locally with demo data; see the README, "Try it with demo data".
 
 **Section 1, Agency Portal (CRM): built**
 
-| Quote item | Where | Notes |
+| Feature | Where | Notes |
 |---|---|---|
 | Dashboard | CRM home | Freelancers, customers, new requests, active / upcoming / completed assignments, registrations and timesheets waiting |
 | Customer management | People > Customers | Company, contacts, requests, notes, documents. Customers have no login |
@@ -41,9 +39,9 @@ Home (next assignments, hours to submit, last payment, announcements), My assign
 
 **Next:** section 3 (super admin: agencies, plans, manual payment records), section 4 (website forms), section 5 (multi-agency packaging), section 6 (security audit), section 7 (test link, QA, deployment).
 
-The milestone lists below are the original plan of 8 Nov and are kept for reference; where they differ from the quote's sections, the quote wins.
+The milestone lists below are the original plan of 8 Nov and are kept for reference.
 
-## Milestone 1: Setup (AED 2,500)
+## Milestone 1: Setup
 
 Goal: a secure, deployed foundation the client owns.
 
@@ -62,7 +60,7 @@ Goal: a secure, deployed foundation the client owns.
 
 **Done when:** TSF agency exists on production, staff can log in with 2FA, a test sign-up from the website appears in the CRM.
 
-## Milestone 2: Freelancer portal + website link (AED 2,500)
+## Milestone 2: Freelancer portal + website link
 
 - Freelancer account activation from website sign-up (invite link by email/SMS/WhatsApp), self-registration on the portal
 - Step-by-step onboarding: personal details, country-pack fields, skills/roles, languages, photo
@@ -74,7 +72,7 @@ Goal: a secure, deployed foundation the client owns.
 - WordPress plugin update: send sign-ups and quiz results to the API with retry; "Freelancer login" link on the site; hirer form to `intake:clients`
 - Mobile-first check on low-end Android over 3G
 
-## Milestone 3: Agency CRM (AED 2,500)
+## Milestone 3: Agency CRM
 
 - Freelancer pipeline: screening, document review/approval, approve/reject with reasons, notes, tags
 - Clients (hirer companies) and contacts, staff requests (role, dates, location, headcount)
@@ -85,7 +83,7 @@ Goal: a secure, deployed foundation the client owns.
 - Agency users and roles management (owner), audit log viewer
 - Data-protection tools: export a person's data, anonymise on request (Cameroon Law 2024/017)
 
-## Milestone 4: Multi-agency SaaS package (AED 2,500)
+## Milestone 4: Multi-agency SaaS package
 
 - Agency sign-up (or super-admin creation) with trial, plans and limits (users, freelancers, storage)
 - Per-agency branding: logo, colours, sender name, custom domain with verification and automatic HTTPS
@@ -95,7 +93,7 @@ Goal: a secure, deployed foundation the client owns.
 - Country-pack interface finalised so paid packs (e.g. UAE) plug in without core changes
 - Legal templates per agency: privacy notice, terms, data-processing agreement
 
-## Milestone 5: Testing, launch, handover, 30 days of fixes (AED 1,000)
+## Milestone 5: Testing, launch, handover, 30 days of fixes
 
 - End-to-end tests of the main journeys, load test (e.g. 200 concurrent users), security review (OWASP ASVS L2 checklist), dependency audit
 - Full Content-Security-Policy with nonces

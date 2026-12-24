@@ -88,4 +88,4 @@ The app never connects as the table owner. See [ADR 0002](docs/adr/0002-tenant-i
 
 ## Licence
 
-Proprietary. All rights reserved by the client on full payment (see the Phase 2 agreement).
+Proprietary. All rights reserved.
