@@ -57,6 +57,7 @@ final class CreateStaffMember
             throw new DomainRuleViolation(__('You cannot change your own role.'));
         }
 
+        $this->guardOwnerChange($user, $role, $actor);
         $this->guardLastOwner($user, $role);
 
         $user->syncRoles([$role->value]);
@@ -78,6 +79,7 @@ final class CreateStaffMember
             throw new DomainRuleViolation(__('Freelancer accounts are managed from the freelancer record.'));
         }
 
+        $this->guardOwnerChange($user, Role::Viewer, $actor);
         $this->guardLastOwner($user, Role::Viewer);
 
         DB::transaction(function () use ($user): void {
@@ -93,6 +95,14 @@ final class CreateStaffMember
         });
 
         return $user;
+    }
+
+    /** Only an owner can hand out the owner role or change an owner's access. */
+    private function guardOwnerChange(User $user, Role $newRole, User $actor): void
+    {
+        if (($newRole === Role::Owner || $user->hasRole(Role::Owner->value)) && ! $actor->hasRole(Role::Owner->value)) {
+            throw new DomainRuleViolation(__('Only an owner can change an owner.'));
+        }
     }
 
     private function guardLastOwner(User $user, Role $newRole): void

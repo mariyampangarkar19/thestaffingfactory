@@ -203,7 +203,7 @@ class AgencySignup extends SimplePage
                         TextInput::make('name')->label(__('Name'))->maxLength(120),
                         TextInput::make('email')->label(__('Email'))->email()->required()->maxLength(190)->distinct(),
                         Select::make('role')->label(__('Role'))->required()->native(false)->default('manager')
-                            ->options(['owner' => __('Owner'), 'manager' => __('Manager'), 'recruiter' => __('Recruiter'), 'sales' => __('Sales')]),
+                            ->options(['admin' => __('Admin'), 'manager' => __('Manager'), 'staff' => __('Staff'), 'viewer' => __('Read only')]),
                     ]),
             ]);
     }

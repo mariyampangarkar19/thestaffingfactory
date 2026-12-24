@@ -97,7 +97,7 @@ class BusinessRulesTest extends TestCase
     public function test_assigning_enforces_approval_position_clashes_availability_and_headcount(): void
     {
         $assign = app(AssignFreelancerToShift::class);
-        $recruiter = $this->staff('recruiter');
+        $recruiter = $this->staff('staff');
         $shift = $this->openShift();
 
         $this->refused(fn () => $assign->handle($shift, $this->freelancer('Diane'), $recruiter));     // not approved yet
@@ -140,10 +140,10 @@ class BusinessRulesTest extends TestCase
         $this->assertSame(TimesheetStatus::Approved, $timesheet->refresh()->status);
 
         // 4 h at the hostess rate of 2,000 XAF.
-        $payment = app(CreatePayment::class)->handle($larissa, $this->staff('finance'));
+        $payment = app(CreatePayment::class)->handle($larissa, $this->staff('admin'));
         $this->assertSame('8000.00', $payment->amount);
         $this->assertSame('XAF', $payment->currency);
-        $this->refused(fn () => app(CreatePayment::class)->handle($larissa, $this->staff('finance')));              // nothing left to pay
+        $this->refused(fn () => app(CreatePayment::class)->handle($larissa, $this->staff('admin')));              // nothing left to pay
         $this->refused(fn () => $review->reject($timesheet, $manager, 'Too late'));                                 // on a payment: frozen
 
         app(MarkPaymentPaid::class)->handle($payment, 'mobile_money', 'TX-1');
@@ -197,24 +197,25 @@ class BusinessRulesTest extends TestCase
 
         $this->refused(fn () => $team->changeRole($owner, Role::Viewer, $owner));
         $this->refused(fn () => $team->changeRole($owner, Role::Viewer, $this->staff('manager')));
-        $this->refused(fn () => $team->handle('Dup', 'manager@demo.test', Role::Sales));
+        $this->refused(fn () => $team->handle('Dup', 'manager@demo.test', Role::Staff));
 
-        $new = $team->handle('Nouvelle Recrue', 'New.Person@Demo.test', Role::Recruiter);
+        $new = $team->handle('Nouvelle Recrue', 'New.Person@Demo.test', Role::Staff);
         $this->assertSame('new.person@demo.test', $new->email);
-        $this->assertTrue($new->hasRole('recruiter'));
+        $this->assertTrue($new->hasRole('staff'));
 
+        $this->refused(fn () => $team->changeRole($this->staff('manager'), Role::Owner, $this->staff('admin'))); // only an owner hands out ownership
         $team->changeRole($this->staff('manager'), Role::Owner, $owner);
         $this->assertTrue($this->staff('manager')->hasRole('owner'));
 
         // Removing access signs the person out for good but keeps their record; they can be invited again.
         $this->refused(fn () => $team->removeAccess($owner, $owner));
-        $sales = $this->staff('sales');
+        $sales = $this->staff('staff');
         $oldPassword = $sales->password;
         $team->removeAccess($sales, $owner);
         $sales->refresh();
         $this->assertFalse($sales->canAccessPanel(Filament::getPanel('crm')));
         $this->assertNotSame($oldPassword, $sales->password);
-        $this->assertTrue($team->handle('Yannick Essomba', 'sales@demo.test', Role::Viewer)->hasRole('viewer'));
+        $this->assertTrue($team->handle('Carine Fotso', 'staff@demo.test', Role::Viewer)->hasRole('viewer'));
     }
 
     public function test_a_freelancer_only_changes_the_fields_they_own(): void
@@ -269,8 +270,8 @@ class BusinessRulesTest extends TestCase
         $pdf = fn () => $this->upload('doc.pdf', self::PDF);
 
         $own = app(StoreDocument::class)->handle($brenda, $pdf(), DocumentType::Cv, null, true, $brenda->user_id);
-        $internal = app(StoreDocument::class)->handle($brenda, $pdf(), DocumentType::Contract, null, false, $this->staff('recruiter')->id);
-        $slip = app(StoreDocument::class)->handle(Payment::query()->where('freelancer_profile_id', $brenda->id)->firstOrFail(), $pdf(), DocumentType::PaymentSlip, null, true, $this->staff('finance')->id);
+        $internal = app(StoreDocument::class)->handle($brenda, $pdf(), DocumentType::Contract, null, false, $this->staff('staff')->id);
+        $slip = app(StoreDocument::class)->handle(Payment::query()->where('freelancer_profile_id', $brenda->id)->firstOrFail(), $pdf(), DocumentType::PaymentSlip, null, true, $this->staff('admin')->id);
 
         $get = function (?User $user, Document $document, ?Tenant $on = null) {
             Auth::forgetGuards();
@@ -282,8 +283,8 @@ class BusinessRulesTest extends TestCase
 
         $brendaUser = $brenda->user()->firstOrFail();
         $juniorUser = $junior->user()->firstOrFail();
-        $recruiter = $this->staff('recruiter');
-        $finance = $this->staff('finance');
+        $recruiter = $this->staff('staff');
+        $finance = $this->staff('admin');
         $other = $this->createTenant('other');
 
         $this->assertSame(200, $get($brendaUser, $own));
@@ -320,7 +321,7 @@ class BusinessRulesTest extends TestCase
 
         $get('owner@demo.test', 'assignments', 'print')->assertOk()->assertSee('Hôtel Rives du Wouri')->assertSee('Brenda Ngo Bassa');
         $get('manager@demo.test', 'payments')->assertOk();
-        $get('sales@demo.test', 'assignments')->assertForbidden();
+        $get('staff@demo.test', 'assignments')->assertForbidden();
         $get('freelancer@demo.test', 'assignments')->assertForbidden();
         $get('owner@demo.test', 'unknown')->assertNotFound();
         $get('owner@demo.test', 'assignments', 'xlsx', ['from' => '2020-01-01'])->assertStatus(422);

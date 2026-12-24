@@ -125,23 +125,23 @@ class DemoScreensTest extends TestCase
     {
         $open = fn (string $email, string $path) => $this->signIn($email)->get($this->tenantUrl($this->tenant, $path))->status();
 
-        // Sales: customers and requests, not money, team or reports.
-        $this->assertSame(200, $open('sales@demo.test', 'crm/clients'));
-        $this->assertSame(403, $open('sales@demo.test', 'crm/payments'));
-        $this->assertSame(403, $open('sales@demo.test', 'crm/team'));
-        $this->assertSame(403, $open('sales@demo.test', 'crm/reports'));
+        // Staff: freelancers, customers and requests, not money, team or reports.
+        $this->assertSame(200, $open('staff@demo.test', 'crm/clients'));
+        $this->assertSame(200, $open('staff@demo.test', 'crm/freelancer-profiles'));
+        $this->assertSame(403, $open('staff@demo.test', 'crm/payments'));
+        $this->assertSame(403, $open('staff@demo.test', 'crm/team'));
+        $this->assertSame(403, $open('staff@demo.test', 'crm/reports'));
 
-        // Finance: payments and reports, not freelancer records or team.
-        $this->assertSame(200, $open('finance@demo.test', 'crm/payments'));
-        $this->assertSame(200, $open('finance@demo.test', 'crm/reports'));
-        $this->assertSame(403, $open('finance@demo.test', 'crm/freelancer-profiles'));
-        $this->assertSame(403, $open('finance@demo.test', 'crm/team'));
+        // Admin: everything an owner sees, including payments, reports and team.
+        $this->assertSame(200, $open('admin@demo.test', 'crm/payments'));
+        $this->assertSame(200, $open('admin@demo.test', 'crm/reports'));
+        $this->assertSame(200, $open('admin@demo.test', 'crm/team'));
 
         // Read only: can look at freelancers, cannot open the create form.
         $this->assertSame(200, $open('viewer@demo.test', 'crm/freelancer-profiles'));
         $this->assertSame(403, $open('viewer@demo.test', 'crm/freelancer-profiles/create'));
 
-        // Only the owner manages the team.
+        // Managers do not manage the team.
         $this->assertSame(403, $open('manager@demo.test', 'crm/team'));
     }
 

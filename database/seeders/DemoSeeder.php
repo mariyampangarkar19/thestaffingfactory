@@ -44,9 +44,8 @@ class DemoSeeder extends Seeder
     public const STAFF = [
         'owner@demo.test' => ['Aline Mbarga', Role::Owner],
         'manager@demo.test' => ['Serge Ndongo', Role::Manager],
-        'recruiter@demo.test' => ['Carine Fotso', Role::Recruiter],
-        'sales@demo.test' => ['Yannick Essomba', Role::Sales],
-        'finance@demo.test' => ['Mireille Tchoua', Role::Finance],
+        'admin@demo.test' => ['Mireille Tchoua', Role::Admin],
+        'staff@demo.test' => ['Carine Fotso', Role::Staff],
         'viewer@demo.test' => ['Patrick Abena', Role::Viewer],
     ];
 
@@ -110,8 +109,8 @@ class DemoSeeder extends Seeder
         $password = (string) config('platform.demo_password');
         $staff = $this->staff($password);
         $roles = $this->positions();
-        $people = $this->freelancers($roles, $staff['recruiter'], $password);
-        $clients = $this->clients($staff['sales']);
+        $people = $this->freelancers($roles, $staff['staff'], $password);
+        $clients = $this->clients($staff['staff']);
 
         // Past work, oldest first. Everything older than two weeks has been paid.
         foreach ($this->pastEvents() as $event) {
@@ -122,8 +121,8 @@ class DemoSeeder extends Seeder
         }
 
         // Two payments built from last week's hours and waiting to be sent.
-        app(CreatePayment::class)->handle($people['Junior'], $staff['finance']);
-        app(CreatePayment::class)->handle($people['Christian'], $staff['finance']);
+        app(CreatePayment::class)->handle($people['Junior'], $staff['admin']);
+        app(CreatePayment::class)->handle($people['Christian'], $staff['admin']);
 
         foreach ($this->comingEvents() as $event) {
             $this->event($event, $clients, $roles, $people, $staff);
@@ -366,8 +365,8 @@ class DemoSeeder extends Seeder
             'starts_on' => $day->toDateString(),
             'ends_on' => $day->toDateString(),
             'channel' => $e['channel'],
-            'assigned_to' => ($e['status'] ?? null) === RequestStatus::New ? null : $staff['sales']->id,
-        ], $positions, $e['channel'] === RequestChannel::Website ? null : $staff['sales']->id, $e['channel'] === RequestChannel::Website ? 'integration' : 'user');
+            'assigned_to' => ($e['status'] ?? null) === RequestStatus::New ? null : $staff['staff']->id,
+        ], $positions, $e['channel'] === RequestChannel::Website ? null : $staff['staff']->id, $e['channel'] === RequestChannel::Website ? 'integration' : 'user');
 
         $status = $e['status'] ?? RequestStatus::Confirmed;
         if ($status === RequestStatus::New) {
@@ -395,7 +394,7 @@ class DemoSeeder extends Seeder
             ]);
 
             foreach ($who as $name) {
-                $assignments[$name] = [app(AssignFreelancerToShift::class)->handle($shift, $people[$name], $staff['recruiter'])->load('shift'), $shift];
+                $assignments[$name] = [app(AssignFreelancerToShift::class)->handle($shift, $people[$name], $staff['staff'])->load('shift'), $shift];
             }
         }
 
@@ -440,7 +439,7 @@ class DemoSeeder extends Seeder
             if (! CreatePayment::payable($person->id)->exists()) {
                 continue;
             }
-            $payment = app(CreatePayment::class)->handle($person, $staff['finance']);
+            $payment = app(CreatePayment::class)->handle($person, $staff['admin']);
             $method = in_array($i, ['Grace', 'Emmanuel'], true) ? 'bank_transfer' : 'mobile_money';
             app(MarkPaymentPaid::class)->handle($payment, $method, ($method === 'mobile_money' ? 'MP' : 'VIR').$on->format('ymd').'.'.substr(md5($person->id), 0, 8), $on->setTime(16, 30));
         }

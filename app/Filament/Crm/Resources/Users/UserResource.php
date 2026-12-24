@@ -70,7 +70,7 @@ class UserResource extends BaseResource
     /** One line per role so an owner knows what they are granting. */
     public static function roleHelp(): string
     {
-        return __('Owner: everything, including team and settings. Manager: daily operations and timesheet approval. Recruiter: freelancers and assignments. Sales: customers and requests. Finance: timesheets, payments and reports. Read only: can look, cannot change.');
+        return __('Owner and Admin: everything, including team, settings and payments. Manager: daily operations, timesheet approval and reports. Staff: freelancers, customers, requests and assignments. Read only: can look, cannot change.');
     }
 
     public static function table(Table $table): Table

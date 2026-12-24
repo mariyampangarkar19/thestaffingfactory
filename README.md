@@ -24,10 +24,9 @@ Open **http://tsf.localhost:8000/crm** (agency) or **http://tsf.localhost:8000/p
 | Sign in as | Email | Sees |
 |---|---|---|
 | Owner | `owner@demo.test` | Everything, including team and settings |
-| Manager | `manager@demo.test` | Operations, timesheet approval, reports |
-| Recruiter | `recruiter@demo.test` | Freelancers, shifts and assignments |
-| Sales | `sales@demo.test` | Customers and staffing requests |
-| Finance | `finance@demo.test` | Timesheets, payments, reports |
+| Admin | `admin@demo.test` | Everything an owner sees, except changing owners |
+| Manager | `manager@demo.test` | Operations, timesheet approval, money view, reports |
+| Staff | `staff@demo.test` | Freelancers, customers, requests, shifts and assignments |
 | Read only | `viewer@demo.test` | Can look, cannot change |
 | Freelancer (portal) | `freelancer@demo.test` | Their own assignments, hours, payments |
 

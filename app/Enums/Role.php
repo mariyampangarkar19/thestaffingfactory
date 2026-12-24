@@ -7,11 +7,10 @@ namespace App\Enums;
  */
 enum Role: string
 {
-    case Owner = 'owner';           // agency owner: everything incl. users, billing, settings
-    case Manager = 'manager';       // runs operations: freelancers, clients, requests, assignments
-    case Recruiter = 'recruiter';   // freelancers, documents, quiz results
-    case Sales = 'sales';           // clients and staff requests
-    case Finance = 'finance';       // payments, invoices, reports
+    case Owner = 'owner';           // the agency itself: everything, and the only role that can change owners
+    case Admin = 'admin';           // runs the workspace: team, settings, money and everything below
+    case Manager = 'manager';       // runs operations: approves hours, sees money and reports
+    case Staff = 'staff';           // day-to-day work: freelancers, clients, requests, assignments, documents
     case Viewer = 'viewer';         // read-only
     case Freelancer = 'freelancer'; // freelancer portal only
 
@@ -19,10 +18,9 @@ enum Role: string
     {
         return match ($this) {
             self::Owner => __('Owner'),
+            self::Admin => __('Admin'),
             self::Manager => __('Manager'),
-            self::Recruiter => __('Recruiter'),
-            self::Sales => __('Sales'),
-            self::Finance => __('Finance'),
+            self::Staff => __('Staff'),
             self::Viewer => __('Read only'),
             self::Freelancer => __('Freelancer'),
         };

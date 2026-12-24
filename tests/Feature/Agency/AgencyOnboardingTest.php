@@ -40,7 +40,7 @@ class AgencyOnboardingTest extends TestCase
     {
         $tenant = $this->createTenant('acme');
         $owner = $this->createUser($tenant, 'owner');
-        $recruiter = $this->createUser($tenant, 'recruiter');
+        $recruiter = $this->createUser($tenant, 'staff');
 
         $this->signIn($tenant, $owner)->get($this->tenantUrl($tenant, 'crm/agency-settings?lang=en'))->assertOk()->assertSee('Receive sign-ups from our website');
         $this->signIn($tenant, $recruiter)->get($this->tenantUrl($tenant, 'crm/agency-settings'))->assertForbidden();

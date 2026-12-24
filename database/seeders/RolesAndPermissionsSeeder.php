@@ -17,26 +17,26 @@ class RolesAndPermissionsSeeder extends Seeder
 {
     /** @var array<string, list<string>> */
     public const MATRIX = [
-        'freelancers.view' => ['owner', 'manager', 'recruiter', 'sales', 'viewer'],
-        'freelancers.manage' => ['owner', 'manager', 'recruiter'],
-        'clients.view' => ['owner', 'manager', 'sales', 'finance', 'viewer'],
-        'clients.manage' => ['owner', 'manager', 'sales'],
-        'requests.view' => ['owner', 'manager', 'recruiter', 'sales', 'viewer'],
-        'requests.manage' => ['owner', 'manager', 'sales'],
-        'assignments.manage' => ['owner', 'manager', 'recruiter'],
-        'timesheets.view' => ['owner', 'manager', 'recruiter', 'finance', 'viewer'],
-        'timesheets.review' => ['owner', 'manager'],
-        'finance.view' => ['owner', 'manager', 'finance'],
-        'finance.manage' => ['owner', 'finance'],
-        'documents.view' => ['owner', 'manager', 'recruiter', 'sales', 'finance'],
-        'documents.manage' => ['owner', 'manager', 'recruiter', 'sales'],
-        'documents.review' => ['owner', 'manager', 'recruiter'],
-        'notes.view' => ['owner', 'manager', 'recruiter', 'sales'],
-        'notes.manage' => ['owner', 'manager', 'recruiter', 'sales'],
-        'reports.view' => ['owner', 'manager', 'finance'],
-        'users.manage' => ['owner'],
-        'settings.manage' => ['owner'],
-        'audit.view' => ['owner'],
+        'freelancers.view' => ['owner', 'admin', 'manager', 'staff', 'viewer'],
+        'freelancers.manage' => ['owner', 'admin', 'manager', 'staff'],
+        'clients.view' => ['owner', 'admin', 'manager', 'staff', 'viewer'],
+        'clients.manage' => ['owner', 'admin', 'manager', 'staff'],
+        'requests.view' => ['owner', 'admin', 'manager', 'staff', 'viewer'],
+        'requests.manage' => ['owner', 'admin', 'manager', 'staff'],
+        'assignments.manage' => ['owner', 'admin', 'manager', 'staff'],
+        'timesheets.view' => ['owner', 'admin', 'manager', 'staff', 'viewer'],
+        'timesheets.review' => ['owner', 'admin', 'manager'],
+        'finance.view' => ['owner', 'admin', 'manager'],
+        'finance.manage' => ['owner', 'admin'],
+        'documents.view' => ['owner', 'admin', 'manager', 'staff'],
+        'documents.manage' => ['owner', 'admin', 'manager', 'staff'],
+        'documents.review' => ['owner', 'admin', 'manager', 'staff'],
+        'notes.view' => ['owner', 'admin', 'manager', 'staff'],
+        'notes.manage' => ['owner', 'admin', 'manager', 'staff'],
+        'reports.view' => ['owner', 'admin', 'manager'],
+        'users.manage' => ['owner', 'admin'],
+        'settings.manage' => ['owner', 'admin'],
+        'audit.view' => ['owner', 'admin'],
         'portal.use' => ['freelancer'],
     ];
 
@@ -48,6 +48,9 @@ class RolesAndPermissionsSeeder extends Seeder
         try {
             app(PermissionRegistrar::class)->forgetCachedPermissions();
             setPermissionsTeamId(null);
+
+            // Roles from the earlier seven-role set are folded into the standard ones.
+            Role::query()->whereNull('tenant_id')->whereIn('name', ['recruiter', 'sales', 'finance'])->delete();
 
             foreach (RoleName::cases() as $role) {
                 Role::query()->firstOrCreate(['name' => $role->value, 'guard_name' => 'web', 'tenant_id' => null]);
