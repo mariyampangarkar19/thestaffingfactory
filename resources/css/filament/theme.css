@@ -508,3 +508,15 @@
 .fi-ta-actions { gap: 0.25rem; }
 .sp-auth-aside__logo { height: 2.25rem; width: auto; max-width: 10rem; border-radius: 8px; background: #fff; padding: 0.25rem; }
 .fi-sidebar .fi-logo img, .fi-topbar .fi-logo img { border-radius: 6px; }
+
+/* ---------- Laptop widths (1024 to 1365px): narrower menu, tighter tables, nothing clipped ---------- */
+@media (min-width: 1024px) and (max-width: 1365.98px) {
+    .fi-sidebar { --sidebar-width: 12.5rem; }
+    .fi-main { padding-inline: 1rem; }
+    .fi-ta-cell, .fi-ta-header-cell { padding-inline: 0.5rem; }
+    .fi-ta-cell:first-child, .fi-ta-header-cell:first-child { padding-inline-start: 1rem; }
+    .fi-ta-cell, .fi-ta-text-item, .fi-ta-text { font-size: 0.8125rem; }
+    .fi-ta-header-cell-label { font-size: 0.625rem; letter-spacing: 0.02em; }
+    .fi-ta-content { overflow-x: auto; }
+    .fi-sidebar .sp-powered-by { white-space: normal; overflow-wrap: anywhere; font-size: 0.6875rem; }
+}

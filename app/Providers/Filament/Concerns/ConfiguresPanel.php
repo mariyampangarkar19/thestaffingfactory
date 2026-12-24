@@ -58,6 +58,7 @@ trait ConfiguresPanel
             ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => ($css = AgencyBranding::css()) === '' ? '' : '<style>'.$css.'</style>')
             ->darkMode(false)
             ->sidebarWidth('15rem')
+            ->sidebarCollapsibleOnDesktop()
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
             ->favicon(Branding::faviconUrl())
             ->renderHook(PanelsRenderHook::SIMPLE_PAGE_END, fn (): View => view('filament.partials.language-switch'))
