@@ -101,7 +101,7 @@ class DemoSeeder extends Seeder
             }
         }
 
-        return Tenant::query()->findOrFail($existing->id);
+        return Tenant::lookupById($existing->id);
     }
 
     private function seedAgency(): void

@@ -20,7 +20,9 @@ final class ReferenceGenerator
 
         DB::select('select pg_advisory_xact_lock(hashtext(?))', [$tenantId.$stem]);
 
-        $last = DB::table($table)->where('reference', 'like', $stem.'%')->max('reference');
+        // Longest first: as plain text, 9999 would sort after 10000.
+        $last = DB::table($table)->where('reference', 'like', $stem.'%')
+            ->orderByRaw('length(reference) desc, reference desc')->value('reference');
         $number = $last ? ((int) substr((string) $last, strlen($stem))) + 1 : 1;
 
         return $stem.str_pad((string) $number, 4, '0', STR_PAD_LEFT);

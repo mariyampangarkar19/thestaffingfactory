@@ -4,7 +4,6 @@ namespace App\Http\Middleware;
 
 use App\Actions\Platform\RegisterAgency;
 use App\Models\Tenant;
-use App\Models\TenantDomain;
 use App\Tenancy\TenantContext;
 use Closure;
 use Illuminate\Http\Request;
@@ -50,31 +49,23 @@ final class ResolveTenant
             return null;
         }
 
-        return Tenant::query()->where('slug', $slug)->first();
+        return Tenant::lookupBySlug($slug);
     }
 
     /** Integration calls (/api/v1) and verified custom domains still find the agency from the host name. */
     private function fromHost(Request $request): ?Tenant
     {
-        $host = strtolower($request->getHost());
-
-        $domain = TenantDomain::query()
-            ->with('tenant')
-            ->where('domain', $host)
-            ->where(fn ($q) => $q->whereNotNull('verified_at')->orWhere('domain', 'like', '%.'.config('platform.base_domain')))
-            ->first();
-
-        return $domain?->tenant;
+        return Tenant::lookupByHost(strtolower($request->getHost()));
     }
 
     private function demoAgency(): ?Tenant
     {
-        $slug = config('platform.demo_agency');
+        $slug = (string) config('platform.demo_agency');
 
         if (blank($slug) || app()->isProduction()) {
             return null;
         }
 
-        return Tenant::query()->where('slug', $slug)->first();
+        return Tenant::lookupBySlug($slug);
     }
 }

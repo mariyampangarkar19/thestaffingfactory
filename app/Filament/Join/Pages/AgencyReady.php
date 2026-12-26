@@ -21,7 +21,8 @@ class AgencyReady extends SimplePage
 
     public function mount(): void
     {
-        $tenant = Tenant::query()->where('slug', (string) request()->query('agency'))->firstOrFail();
+        $tenant = Tenant::lookupBySlug((string) request()->query('agency'));
+        abort_if($tenant === null, 404);
         $this->agencyName = $tenant->name;
         $this->agencyUrl = url('/'.$tenant->slug);
     }

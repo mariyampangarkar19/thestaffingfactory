@@ -49,7 +49,7 @@ class BusinessRulesTest extends TestCase
         parent::setUp();
         Storage::fake('private');
         $this->seed(DemoSeeder::class);
-        $this->tenant = Tenant::query()->where('slug', DemoSeeder::SLUG)->firstOrFail();
+        $this->tenant = Tenant::lookupBySlug(DemoSeeder::SLUG);
         app(TenantContext::class)->set($this->tenant);
     }
 

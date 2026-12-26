@@ -25,8 +25,8 @@ class AgencyOnboardingTest extends TestCase
 
         app(TenantContext::class)->run($tenant, fn () => app(UpdateAgencyFeature::class)->handle('website_signups', true));
 
-        $this->assertTrue(Tenant::query()->findOrFail($tenant->id)->acceptsWebsiteSignups());
-        $this->assertFalse(Tenant::query()->where('slug', '!=', 'acme')->exists());
+        $this->assertTrue(Tenant::lookupById($tenant->id)->acceptsWebsiteSignups());
+        $this->assertFalse(Tenant::on('pgsql_platform')->where('slug', '!=', 'acme')->exists());
     }
 
     public function test_only_known_features_can_be_changed(): void

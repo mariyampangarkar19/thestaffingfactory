@@ -30,9 +30,10 @@ class StaffRequestPositionPolicy
         return $user->can('requests.manage');
     }
 
+    /** A position people have been assigned to is work history: it stays. */
     public function delete(User $user, StaffRequestPosition $record): bool
     {
-        return $user->can('requests.manage');
+        return $user->can('requests.manage') && ! $record->shifts()->whereHas('assignments')->exists();
     }
 
     public function restore(User $user, StaffRequestPosition $record): bool

@@ -2,7 +2,9 @@
 
 namespace App\Filament\Crm\Resources\StaffRequests\RelationManagers;
 
+use App\Actions\Scheduling\UpdateShift;
 use App\Filament\Crm\Resources\Shifts\ShiftResource;
+use App\Filament\Support\RunsDomainActions;
 use App\Models\Shift;
 use App\Models\StaffRequestPosition;
 use Filament\Actions\Action;
@@ -52,7 +54,9 @@ class ShiftsRelationManager extends RelationManager
                 ShiftResource::assignAction(),
                 Action::make('open')->label(__('Who is on it'))->icon('heroicon-o-users')
                     ->url(fn (Shift $record) => ShiftResource::getUrl('view', ['record' => $record])),
-                EditAction::make()->after(fn (Shift $record) => ShiftResource::notifyScheduleChange($record)),
+                EditAction::make()
+                    ->using(fn (Shift $record, array $data, EditAction $action) => RunsDomainActions::run(fn () => app(UpdateShift::class)->handle($record, $data)) ?: $action->halt())
+                    ->after(fn (Shift $record) => ShiftResource::notifyScheduleChange($record)),
             ])
             ->emptyStateHeading(__('No shifts yet'))
             ->emptyStateDescription(__('Add the positions first, then create a shift for each date.'));

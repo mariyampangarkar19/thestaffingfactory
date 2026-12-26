@@ -35,7 +35,7 @@ final class QueueTenancy
 
             $tenantId = $event->job->payload()['tenant_id'] ?? null;
             if (is_string($tenantId)) {
-                $context->set(Tenant::query()->findOrFail($tenantId));
+                $context->set(Tenant::lookupById($tenantId) ?? throw new MissingTenantException);
             }
         });
 

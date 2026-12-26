@@ -39,6 +39,25 @@ class Tenant extends Model
         return $this->hasMany(TenantDomain::class);
     }
 
+    /*
+     * The web app's database role only sees the agency it is in. These three find an agency before it has entered one
+     * (from the address, a host name or a queued job) through database functions that return a single agency.
+     */
+    public static function lookupById(string $id): ?self
+    {
+        return self::query()->fromQuery('select * from tenant_by_id(?)', [$id])->first();
+    }
+
+    public static function lookupBySlug(string $slug): ?self
+    {
+        return self::query()->fromQuery('select * from tenant_by_slug(?)', [$slug])->first();
+    }
+
+    public static function lookupByHost(string $host): ?self
+    {
+        return self::query()->fromQuery('select * from tenant_by_host(?, ?)', [$host, (string) config('platform.base_domain')])->first();
+    }
+
     public function isActive(): bool
     {
         return $this->status === 'active';

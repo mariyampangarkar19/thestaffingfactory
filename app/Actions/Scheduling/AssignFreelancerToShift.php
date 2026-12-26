@@ -83,13 +83,6 @@ final class AssignFreelancerToShift
             throw new DomainRuleViolation(__(':name is marked unavailable on that date.', ['name' => $freelancer->fullName()]));
         }
 
-        $clash = Assignment::query()
-            ->where('freelancer_profile_id', $freelancer->id)
-            ->whereIn('status', [AssignmentStatus::Assigned, AssignmentStatus::Confirmed])
-            ->whereHas('shift', fn ($q) => $q->where('starts_at', '<', $shift->ends_at)->where('ends_at', '>', $shift->starts_at))
-            ->exists();
-        if ($clash) {
-            throw new DomainRuleViolation(__(':name already has another shift at that time.', ['name' => $freelancer->fullName()]));
-        }
+        ScheduleClash::refuse($freelancer->id, $shift);
     }
 }

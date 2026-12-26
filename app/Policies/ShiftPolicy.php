@@ -30,9 +30,10 @@ class ShiftPolicy
         return $user->can('assignments.manage');
     }
 
+    /** A shift people have been assigned to is work history: it can be cancelled, not deleted. */
     public function delete(User $user, Shift $record): bool
     {
-        return $user->can('assignments.manage');
+        return $user->can('assignments.manage') && ! $record->assignments()->exists();
     }
 
     public function restore(User $user, Shift $record): bool

@@ -80,7 +80,7 @@ final class RegisterAgency
             $context->clear();
         }
 
-        $tenant = Tenant::query()->findOrFail($tenant->id);
+        $tenant = Tenant::lookupById($tenant->id);
 
         $context->run($tenant, function () use ($data): void {
             foreach ($data['invites'] ?? [] as $invite) {

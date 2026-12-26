@@ -129,7 +129,7 @@ class AgencySignup extends SimplePage
                         ->regex('/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/')
                         ->notIn(RegisterAgency::RESERVED_SLUGS)
                         ->rule(fn () => function (string $attribute, mixed $value, \Closure $fail): void {
-                            if (Tenant::query()->where('slug', Str::lower((string) $value))->exists()) {
+                            if (Tenant::lookupBySlug(Str::lower((string) $value)) !== null) {
                                 $fail(__('This address is already taken.'));
                             }
                         })

@@ -137,7 +137,7 @@ class FreelancerIntakeTest extends TestCase
     public function test_signups_are_refused_when_the_agency_has_the_feature_off(): void
     {
         $this->createTenant('listonly');
-        $tenant = Tenant::query()->where('slug', 'listonly')->sole();
+        $tenant = Tenant::lookupBySlug('listonly');
         $key = $this->makeKey($tenant);
 
         $this->send($this->payload(), key: $key, host: 'listonly.staffing.test')

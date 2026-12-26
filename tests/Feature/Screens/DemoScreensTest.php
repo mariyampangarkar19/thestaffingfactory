@@ -28,7 +28,7 @@ class DemoScreensTest extends TestCase
     {
         parent::setUp();
         $this->seed(DemoSeeder::class);
-        $this->tenant = Tenant::query()->where('slug', DemoSeeder::SLUG)->firstOrFail();
+        $this->tenant = Tenant::lookupBySlug(DemoSeeder::SLUG);
     }
 
     private function signIn(string $email, string $locale = 'en'): static

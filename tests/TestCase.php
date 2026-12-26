@@ -45,7 +45,7 @@ abstract class TestCase extends BaseTestCase
         ]);
         $tenant->domains()->create(['domain' => "{$slug}.staffing.test", 'is_primary' => true, 'verified_at' => now()]);
 
-        return Tenant::query()->findOrFail($tenant->id);
+        return Tenant::lookupById($tenant->id);
     }
 
     protected function createUser(Tenant $tenant, string $role, array $attributes = []): User

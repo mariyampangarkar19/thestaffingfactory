@@ -79,6 +79,16 @@ final class RowLevelSecurity
         }
     }
 
+    /** Let both connections call a function, e.g. "tenant_by_id(p_id uuid)". */
+    public static function grantExecute(string $signature): void
+    {
+        foreach (array_filter([config('platform.db_roles.app'), config('platform.db_roles.platform')]) as $role) {
+            if (self::roleExists((string) $role)) {
+                DB::statement("GRANT EXECUTE ON FUNCTION {$signature} TO ".self::ident((string) $role));
+            }
+        }
+    }
+
     private static function roleExists(string $role): bool
     {
         return $role !== '' && DB::selectOne('select 1 as ok from pg_roles where rolname = ?', [$role]) !== null;

@@ -50,7 +50,7 @@ class DemoSecondAgencySeeder extends Seeder
             }
         }
 
-        $tenant = Tenant::query()->findOrFail($tenant->id);
+        $tenant = Tenant::lookupById($tenant->id);
 
         $context->run($tenant, function (): void {
             User::query()->where('email', 'owner@atlas.demo.test')->sole()

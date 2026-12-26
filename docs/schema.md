@@ -2,11 +2,13 @@
 
 44 tables. Every agency-owned table has `tenant_id` with forced row-level security (see ADR 0002). Status columns are restricted by database CHECK constraints. IDs are UUIDv7. Times are UTC.
 
+Links between agency-owned tables include `tenant_id`, so a record can only point at a record of the same agency. Shifts with assignments, and assignments with timesheets, cannot be deleted.
+
 ## Platform (not agency-owned)
 
 | Table | Purpose |
 |---|---|
-| tenants, tenant_domains | Agencies and the host names that lead to them. App can read only. |
+| tenants, tenant_domains | Agencies and the host names that lead to them. App can read only its own row; it finds an agency through the `tenant_by_slug/host/id` functions. |
 | platform_admins | Super-admins. The web app's database role has no access. |
 | plans | Subscription plans: price, billing period, limits. |
 | platform_settings | General platform settings. |
