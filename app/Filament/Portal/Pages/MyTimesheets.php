@@ -40,12 +40,12 @@ class MyTimesheets extends Page implements HasTable
 
     public static function getNavigationLabel(): string
     {
-        return __('Timesheets');
+        return __('My hours');
     }
 
     public function getTitle(): string
     {
-        return __('Timesheets');
+        return __('My hours');
     }
 
     public static function getNavigationBadge(): ?string
@@ -86,6 +86,7 @@ class MyTimesheets extends Page implements HasTable
                 TextColumn::make('timesheet.review_note')->label(__('Note from the agency'))->placeholder('—')->wrap(),
             ])
             ->recordActions([$this->submitAction()])
+            ->emptyStateIcon('heroicon-o-clock')
             ->emptyStateHeading(__('No shifts worked yet'))
             ->emptyStateDescription(__('After each shift, come back here to submit your hours.'));
     }
@@ -113,13 +114,18 @@ class MyTimesheets extends Page implements HasTable
                 // Re-read through the owner-scoped query: the record id comes from the browser.
                 $assignment = self::worked(self::freelancer()->id)->whereKey($record->getKey())->firstOrFail();
 
-                RunsDomainActions::run(fn () => app(SubmitTimesheet::class)->handle(
+                $sent = RunsDomainActions::run(fn () => app(SubmitTimesheet::class)->handle(
                     $assignment,
                     Carbon::parse($data['started_at']),
                     Carbon::parse($data['ended_at']),
                     (int) $data['break_minutes'],
                     $data['note'] ?? null,
                 ), __('Hours submitted. The agency will review them.'));
+
+                // Full reload, so the "waiting" counts in the menus drop straight away.
+                if ($sent) {
+                    $this->redirect(self::getUrl());
+                }
             });
     }
 

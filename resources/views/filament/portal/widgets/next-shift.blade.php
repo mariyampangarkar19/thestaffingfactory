@@ -23,7 +23,7 @@
                     <div><dt>{{ __('Instructions') }}</dt><dd>{{ $next['notes'] }}</dd></div>
                 @endif
             </dl>
-            <a href="{{ $assignmentsUrl }}" class="sp-next__link">{{ __('See all my assignments') }}</a>
+            <a href="{{ $next['url'] }}" class="sp-next__link">{{ __('See details') }}</a>
         </article>
     @else
         <article class="sp-next__card sp-next__card--empty">

@@ -2,7 +2,9 @@
 
 namespace Tests\Feature\Screens;
 
+use App\Filament\Portal\Pages\MyAssignments;
 use App\Models\Announcement;
+use App\Models\Assignment;
 use App\Models\Client;
 use App\Models\FreelancerProfile;
 use App\Models\JobRole;
@@ -170,6 +172,43 @@ class DemoScreensTest extends TestCase
             ->assertSee('Your next shift')
             ->assertSee('Palais des Congrès, Yaoundé')
             ->assertSee('is waiting for your hours');
+    }
+
+    public function test_freelancer_opens_own_assignment_and_nobody_elses(): void
+    {
+        [$mine, $request, $other] = $this->inAgency(function () {
+            $me = FreelancerProfile::query()->where('email', 'freelancer@demo.test')->value('id');
+            $mine = Assignment::query()->with('shift.staffRequest')->where('freelancer_profile_id', $me)->firstOrFail();
+            $mine->shift->staffRequest->forceFill(['details' => 'Internal: customer is slow to pay'])->save();
+            $mine->shift->forceFill(['notes' => 'Black shoes, ask for Paul'])->save();
+
+            return [$mine, $mine->shift->staffRequest, Assignment::query()->where('freelancer_profile_id', '!=', $me)->firstOrFail()];
+        });
+
+        // The shift's own notes are for the freelancer; the customer's request text is not.
+        $this->signIn('freelancer@demo.test')->get($this->url('portal/assignments/'.$mine->id))->assertOk()
+            ->assertSee($request->title)
+            ->assertSee('Black shoes, ask for Paul')
+            ->assertDontSee('Internal: customer is slow to pay');
+
+        $this->get($this->url('portal/assignments/'.$other->id))->assertNotFound();
+        $this->get($this->url('portal/assignments/not-an-id'))->assertNotFound();
+    }
+
+    public function test_assignment_list_separates_upcoming_from_past(): void
+    {
+        [$next, $past] = $this->inAgency(function () {
+            $me = FreelancerProfile::query()->where('email', 'freelancer@demo.test')->value('id');
+            $own = fn () => MyAssignments::ownAssignments($me);
+
+            return [
+                $own()->where('shifts.starts_at', '>', now())->orderBy('shifts.starts_at')->value('assignments.id'),
+                $own()->where('shifts.ends_at', '<', now())->value('assignments.id'),
+            ];
+        });
+
+        $this->signIn('freelancer@demo.test')->get($this->url('portal/assignments'))->assertOk()->assertSee($next)->assertDontSee($past);
+        $this->get($this->url('portal/assignments?show=past'))->assertOk()->assertSee($past)->assertDontSee($next);
     }
 
     public function test_welcome_tour_shows_until_it_is_finished_and_again_on_request(): void

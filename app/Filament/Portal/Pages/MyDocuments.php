@@ -89,7 +89,7 @@ class MyDocuments extends Page implements HasTable
                 ->where(fn (Builder $q) => $q->where('uploaded_by', auth()->id())->orWhere('visible_to_freelancer', true)))
             ->defaultSort('created_at', 'desc')
             ->columns([
-                TextColumn::make('type')->label(__('Type'))->badge(),
+                TextColumn::make('type')->label(__('Type'))->weight('medium'),
                 TextColumn::make('original_name')->label(__('File'))->description(fn (Document $record) => $record->title)->limit(40),
                 TextColumn::make('size')->label(__('Size'))->formatStateUsing(fn (int $state) => Number::fileSize($state)),
                 TextColumn::make('status')->label(__('Status'))->badge(),
@@ -100,6 +100,7 @@ class MyDocuments extends Page implements HasTable
                 Action::make('download')->label(__('Download'))->icon('heroicon-o-arrow-down-tray')
                     ->url(fn (Document $record) => route('documents.download', $record))->openUrlInNewTab(),
             ])
+            ->emptyStateIcon('heroicon-o-folder-open')
             ->emptyStateHeading(__('No documents yet'))
             ->emptyStateDescription(__('Agencies look at your CV and intro video first. Upload them to complete your profile.'));
     }

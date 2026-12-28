@@ -55,7 +55,7 @@ class MyCalendar extends Page
                 $a->shift->starts_at,
                 $a->shift->ends_at,
                 $a->shift->position->jobRole->name().' · '.$a->shift->staffRequest->client->company_name,
-                null,
+                AssignmentDetails::getUrl(['assignment' => $a->id]),
                 $a->shift->ends_at->isPast() ? 'is-done' : '',
             ));
 

@@ -11,6 +11,8 @@ class Announcements extends Widget
 {
     protected static ?int $sort = 30;
 
+    protected static bool $isLazy = false;
+
     protected int|string|array $columnSpan = 'full';
 
     protected string $view = 'filament.portal.announcements';

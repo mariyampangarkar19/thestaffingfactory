@@ -390,6 +390,7 @@ class DemoSeeder extends Seeder
                 'headcount' => $e['shifts'][$i][5] ?? count($who),
                 'break_minutes' => $break,
                 'location' => $e['place'],
+                'notes' => 'Tenue noire et blanche, chaussures noires fermées. Arrivée 30 minutes avant pour le briefing.',
                 'status' => ShiftStatus::Confirmed,
             ]);
 
@@ -452,8 +453,8 @@ class DemoSeeder extends Seeder
                 'Customers check identity at the entrance. Arrive 30 minutes early, in the agreed dress code.',
                 'Les clients vérifient l’identité à l’entrée. Arrivez 30 minutes en avance, dans la tenue convenue.', 1],
             ['End-of-year season: tell us your days off now', 'Saison des fêtes : indiquez vos indisponibilités dès maintenant',
-                'December is our busiest month. Mark the days you cannot work in your profile so we can plan fairly.',
-                'Décembre est notre mois le plus chargé. Indiquez dans votre profil les jours où vous ne pouvez pas travailler pour que nous planifiions équitablement.', 3],
+                'December is our busiest month. Tell the agency which days you cannot work so we can plan fairly.',
+                'Décembre est notre mois le plus chargé. Dites à l’agence quels jours vous ne pouvez pas travailler, pour un planning équitable.', 3],
             ['Payments every Friday', 'Paiements chaque vendredi',
                 'Approved hours are paid every Friday by mobile money (MTN or Orange). Submit your hours the same day as the shift.',
                 'Les heures validées sont payées chaque vendredi par mobile money (MTN ou Orange). Déclarez vos heures le jour même.', 10],

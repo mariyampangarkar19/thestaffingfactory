@@ -2,11 +2,9 @@
 
 namespace App\Filament\Portal\Widgets;
 
-use App\Enums\AssignmentStatus;
 use App\Filament\Portal\Concerns\ResolvesFreelancer;
 use App\Filament\Portal\Pages\MyAssignments;
 use App\Filament\Portal\Pages\MyTimesheets;
-use Filament\Support\Facades\FilamentTimezone;
 use Filament\Widgets\Widget;
 
 /**
@@ -28,31 +26,15 @@ class NextShift extends Widget
     protected function getViewData(): array
     {
         $profile = self::freelancer();
-        $tz = FilamentTimezone::get();
 
-        $next = MyAssignments::ownAssignments($profile->id)
-            ->whereIn('assignments.status', [AssignmentStatus::Assigned, AssignmentStatus::Confirmed])
-            ->where('shifts.ends_at', '>=', now())
+        $next = MyAssignments::upcoming($profile->id)
             ->orderBy('shifts.starts_at')
             ->first();
-
-        $shift = $next?->shift;
 
         return [
             'toSubmit' => MyTimesheets::awaitingHours($profile->id)->count(),
             'timesheetsUrl' => MyTimesheets::getUrl(),
-            'assignmentsUrl' => MyAssignments::getUrl(),
-            'next' => $shift === null ? null : [
-                'when' => $shift->starts_at->timezone($tz)->diffForHumans(['parts' => 1]),
-                'day' => $shift->starts_at->timezone($tz)->translatedFormat('l j F'),
-                'hours' => $shift->starts_at->timezone($tz)->format('H:i').' – '.$shift->ends_at->timezone($tz)->format('H:i'),
-                'position' => $shift->position->jobRole->name(),
-                'event' => $shift->staffRequest->title,
-                'client' => $shift->staffRequest->client->company_name,
-                'place' => $shift->location ?: $shift->staffRequest->location,
-                'notes' => $shift->staffRequest->details,
-                'started' => $shift->starts_at->isPast(),
-            ],
+            'next' => $next === null ? null : MyAssignments::summary($next),
         ];
     }
 }

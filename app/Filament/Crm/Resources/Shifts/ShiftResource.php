@@ -87,7 +87,8 @@ class ShiftResource extends BaseResource
             TextInput::make('break_minutes')->label(__('Break (minutes)'))->numeric()->integer()->minValue(0)->maxValue(240)->default(0),
             TextInput::make('location')->label(__('Location'))->maxLength(255)->default($defaultLocation)->columnSpanFull(),
             Select::make('status')->label(__('Status'))->options(ShiftStatus::class)->default(ShiftStatus::Planned)->required(),
-            Textarea::make('notes')->label(__('Notes for the team'))->maxLength(1000)->columnSpanFull(),
+            Textarea::make('notes')->label(__('Notes for the team'))->maxLength(1000)
+                ->helperText(__('The freelancers on this shift see this: dress code, arrival time, who to ask for.'))->columnSpanFull(),
         ];
     }
 

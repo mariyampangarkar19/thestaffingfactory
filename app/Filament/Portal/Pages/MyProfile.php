@@ -11,6 +11,7 @@ use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Schemas\Components\Actions;
@@ -47,27 +48,26 @@ class MyProfile extends Page
 
     public function mount(): void
     {
-        $profile = self::freelancer()->load('jobRoles');
+        $profile = self::freelancer();
 
         $this->form->fill([
             ...$profile->only(UpdateOwnProfile::FIELDS),
             'availability_status' => $profile->availability_status->value,
-            'full_name' => $profile->fullName(),
-            'email' => $profile->email,
-            'positions' => $profile->jobRoles->map->name()->implode(', '),
         ]);
     }
 
     public function form(Schema $schema): Schema
     {
+        $profile = self::freelancer()->load('jobRoles');
+
         return $schema->statePath('data')->components([
             Section::make(__('Managed by the agency'))
                 ->description(__('Contact the agency if any of this needs to change.'))
                 ->columns(3)
                 ->schema([
-                    TextInput::make('full_name')->label(__('Name'))->disabled()->dehydrated(false),
-                    TextInput::make('email')->label(__('Email'))->disabled()->dehydrated(false),
-                    TextInput::make('positions')->label(__('Positions'))->disabled()->dehydrated(false),
+                    TextEntry::make('full_name')->label(__('Name'))->state($profile->fullName()),
+                    TextEntry::make('email')->label(__('Email'))->state($profile->email),
+                    TextEntry::make('positions')->label(__('Positions'))->state($profile->jobRoles->map->name()->implode(', '))->placeholder('—'),
                 ]),
             Section::make(__('Contact'))->columns(2)->schema([
                 TextInput::make('phone')->label(__('Phone'))->tel()->required()->maxLength(32)->regex('/^[0-9+() .-]{6,32}$/'),

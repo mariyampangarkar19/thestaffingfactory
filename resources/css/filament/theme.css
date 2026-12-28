@@ -520,3 +520,69 @@
     .fi-ta-content { overflow-x: auto; }
     .fi-sidebar .sp-powered-by { white-space: normal; overflow-wrap: anywhere; font-size: 0.6875rem; }
 }
+
+/* ---------- Freelancer portal ---------- */
+/* Read-only facts, on the assignment page */
+.sp-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.125rem 1.5rem; }
+.sp-facts dt { font-size: 0.75rem; color: var(--md-on-surface-variant); margin-bottom: 0.125rem; }
+.sp-facts dd { margin: 0; color: var(--md-on-surface); font-weight: 500; }
+.sp-facts dd .fi-badge { width: max-content; }
+.sp-facts__wide { grid-column: 1 / -1; }
+.sp-facts__wide dd { font-weight: 400; white-space: pre-line; }
+.fi-panel-portal .fi-section-header { padding-block: 0.75rem; }
+.fi-panel-portal .sp-cal-event:is(a):hover { text-decoration: underline; }
+.fi-panel-portal .fi-tabs { margin-inline: 0; }
+.fi-panel-portal .fi-wi-stats-overview-stat-value { font-variant-numeric: tabular-nums; }
+/* A list that fits on one page needs no page controls */
+.fi-panel-portal .fi-pagination:not(:has(.fi-pagination-previous-btn, .fi-pagination-next-btn, .fi-pagination-items)) { display: none; }
+
+/* Laptop: all seven items and the language switch fit on one line */
+@media (min-width: 1024px) {
+    .fi-panel-portal .fi-topbar-item-icon { display: none; }
+    .fi-panel-portal .fi-topbar-start { margin-inline-end: 0.5rem; }
+    .fi-panel-portal .fi-topbar-start .fi-logo { margin-inline-start: 0; }
+    .fi-panel-portal .fi-topbar-nav-groups { margin-inline: 0.5rem; }
+}
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+    .fi-panel-portal .fi-topbar-item-btn { padding-inline: 0.4rem; }
+    .fi-panel-portal .fi-topbar-item-label { font-size: 0.75rem; }
+    .fi-panel-portal .fi-topbar-end { column-gap: 0.5rem; }
+    .fi-panel-portal .fi-topbar .fi-logo { font-size: 0.9375rem; }
+}
+
+/* Phones and tablets: tab bar at the bottom, agency name at the top */
+.sp-tabs { display: none; }
+@media (max-width: 1023.98px) {
+    .fi-panel-portal .fi-topbar-open-sidebar-btn { display: none; }
+    .fi-panel-portal .fi-topbar-start { display: flex; min-width: 0; flex: 1; margin-inline-end: 0.5rem; }
+    .fi-panel-portal .fi-topbar-start .fi-logo { margin-inline-start: 0; font-size: 1rem; display: block; height: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fi-panel-portal .fi-topbar-start > a { min-width: 0; }
+    .fi-panel-portal .fi-topbar-end { column-gap: 0.5rem; }
+    .fi-panel-portal .fi-topbar .sp-lang { margin-inline-end: 0; }
+    .fi-panel-portal .fi-main { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+    .sp-tabs { position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0.375rem 0.25rem calc(0.375rem + env(safe-area-inset-bottom, 0px)); background: var(--md-surface); border-top: 1px solid var(--md-hairline); }
+    .sp-tabs__item { position: relative; display: grid; justify-items: center; align-content: center; gap: 0.125rem; min-height: 3rem; border-radius: 10px; font-size: 0.6875rem; font-weight: 500; color: var(--md-on-surface-variant); }
+    .sp-tabs__item.is-active { color: var(--md-primary); background: var(--md-primary-container); }
+    .sp-tabs__icon { width: 1.375rem; height: 1.375rem; }
+    .sp-tabs__count { position: absolute; top: 0.125rem; left: calc(50% + 0.375rem); min-width: 1.125rem; height: 1.125rem; padding: 0 0.25rem; border-radius: 999px; background: #8a5a00; color: #fff; font-size: 0.6875rem; line-height: 1.125rem; text-align: center; }
+}
+
+/* Phone cards: date on top, state in the corner, one fact per line */
+@media (max-width: 640px) {
+    .fi-panel-portal .fi-ta-table > tbody > .fi-ta-row { position: relative; gap: 0.125rem 0.75rem; }
+    .fi-panel-portal .fi-ta-table > tbody > .fi-ta-row > .fi-ta-cell { flex-basis: 100%; }
+    .fi-panel-portal .fi-ta-table > tbody > .fi-ta-row > .fi-ta-cell:has(.fi-badge) { position: absolute; top: 0.875rem; right: 1rem; flex-basis: auto; }
+    .fi-panel-portal .fi-ta-table .fi-ta-text-item, .fi-panel-portal .fi-ta-table .fi-ta-text-description { font-size: 0.875rem; }
+    .fi-panel-portal .fi-wi-stats-overview-stat { padding: 0.875rem 1rem; }
+    .fi-panel-portal .fi-wi-stats-overview-stat-value { font-size: 1.125rem; line-height: 1.5rem; }
+    .fi-panel-portal .sp-next > .fi-btn, .fi-panel-portal .fi-sc-form .fi-btn[type='submit'] { width: 100%; min-height: 3rem; }
+    .fi-panel-portal .fi-header-actions-ctn, .fi-panel-portal .fi-header-actions-ctn .fi-ac, .fi-panel-portal .fi-header-actions-ctn .fi-btn { width: 100%; }
+}
+
+/* Tablets: the row button stays in view when the table is wider than the screen */
+@media (min-width: 641px) and (max-width: 1023.98px) {
+    .fi-panel-portal .fi-ta-table > tbody > .fi-ta-row > td:last-child:has(.fi-btn) { position: sticky; right: 0; background: var(--md-surface); }
+}
+@media (max-width: 359.98px) {
+    .sp-tabs__item { font-size: 0.625rem; letter-spacing: -0.01em; }
+}

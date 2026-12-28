@@ -30,6 +30,8 @@ class PortalPanelProvider extends PanelProvider
             ->login(Login::class)
             ->passwordReset()
             ->topNavigation()
+            ->sidebarCollapsibleOnDesktop(false)
+            ->renderHook(PanelsRenderHook::BODY_END, fn (): View => view('filament.portal.tab-bar'))
             ->maxContentWidth(Width::FiveExtraLarge)
             ->databaseNotifications()
             ->brandName(fn () => $this->agencyName())

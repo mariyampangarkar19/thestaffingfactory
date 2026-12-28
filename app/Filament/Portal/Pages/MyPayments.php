@@ -70,6 +70,7 @@ class MyPayments extends Page implements HasTable
                     ->url(fn (Payment $record) => ($doc = $record->documents->first()) instanceof Document ? route('documents.download', $doc) : null)
                     ->openUrlInNewTab(),
             ])
+            ->emptyStateIcon('heroicon-o-banknotes')
             ->emptyStateHeading(__('No payments yet'))
             ->emptyStateDescription(__('Payments appear here once your hours are approved and the agency prepares them.'));
     }
