@@ -2,7 +2,9 @@
 
 namespace App\Actions\Platform;
 
+use App\Actions\Team\CreateStaffMember;
 use App\Enums\Role;
+use App\Exceptions\DomainRuleViolation;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Tenancy\TenantContext;
@@ -24,6 +26,10 @@ final class ProvisionTenant
     {
         if (DB::getDefaultConnection() !== 'pgsql_platform') {
             throw new LogicException('Agencies can only be created from the platform connection.');
+        }
+
+        if (CreateStaffMember::emailInUse($data['owner_email'])) {
+            throw new DomainRuleViolation(CreateStaffMember::oneWorkspaceMessage());
         }
 
         $tenant = DB::transaction(function () use ($data): Tenant {

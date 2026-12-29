@@ -276,7 +276,11 @@ class BusinessRulesTest extends TestCase
         $get = function (?User $user, Document $document, ?Tenant $on = null) {
             Auth::forgetGuards();
             $this->flushSession(); // a new browser each time
-            $session = $user ? [Auth::guard('web')->getName() => $user->id, 'password_hash_web' => $user->password] : [];
+            $session = match (true) {
+                $user === null => [],
+                $user->account_id !== null => [Auth::guard('portal')->getName() => $user->account_id],
+                default => [Auth::guard('web')->getName() => $user->id, 'password_hash_web' => $user->password],
+            };
 
             return $this->withSession($session)->get($this->tenantUrl($on ?? $this->tenant, 'documents/'.$document->id.'/download'))->getStatusCode();
         };

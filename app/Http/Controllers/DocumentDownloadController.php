@@ -4,8 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Audit\AuditLogger;
 use App\Models\Document;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -15,13 +14,17 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
  */
 final class DocumentDownloadController extends Controller
 {
-    public function __invoke(Request $request, string $document, AuditLogger $audit): StreamedResponse
+    public function __invoke(string $document, AuditLogger $audit): StreamedResponse
     {
-        abort_unless($request->user() !== null, 403);
+        $signedIn = collect(['web', 'portal'])->filter(fn (string $name) => Auth::guard($name)->check());
+        abort_if($signedIn->isEmpty(), 403);
 
         $record = Document::query()->findOrFail($document);
 
-        Gate::authorize('view', $record);
+        // This address serves the CRM and the portal: use whichever sign-in may open the file.
+        $guard = $signedIn->first(fn (string $name) => Auth::guard($name)->user()->can('view', $record));
+        abort_if($guard === null, 403);
+        Auth::shouldUse($guard);
 
         abort_unless(Storage::disk($record->disk)->exists($record->path), 404);
 

@@ -20,7 +20,7 @@ final class AuditLogger
 
         return AuditLog::query()->create([
             'actor_type' => $actorType ?? ($user ? 'user' : 'system'),
-            'actor_id' => $actorId ?? $user?->getAuthIdentifier(),
+            'actor_id' => $actorId ?? $user?->getKey(),
             'action' => $action,
             'subject_type' => $subject?->getMorphClass(),
             'subject_id' => $subject?->getKey(),

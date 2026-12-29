@@ -6,6 +6,7 @@ use App\Audit\AuditLogger;
 use App\Enums\Role;
 use App\Exceptions\DomainRuleViolation;
 use App\Models\User;
+use Closure;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
@@ -32,10 +33,14 @@ final class CreateStaffMember
             throw new DomainRuleViolation(__('An account with this email already exists.'));
         }
 
+        if (self::emailInUse($email)) {
+            throw new DomainRuleViolation(self::oneWorkspaceMessage());
+        }
+
         $user = DB::transaction(function () use ($existing, $name, $email, $role, $phone): User {
             $user = $existing ?? new User(['email' => $email]);
             $user->fill(['name' => $name, 'phone' => $phone]);
-            $user->forceFill(['password' => Str::password(40)])->save();
+            $user->forceFill(['password' => Str::password(40), 'deactivated_at' => null])->save();
             $user->assignRole($role->value);
             $this->audit->log('team.member_added', $user, ['role' => $role->value]);
 
@@ -45,6 +50,27 @@ final class CreateStaffMember
         Password::broker()->sendResetLink(['email' => $email]);
 
         return $user;
+    }
+
+    /** Office staff belong to one workspace: is this email already active staff in any of them? */
+    public static function emailInUse(string $email): bool
+    {
+        return (bool) DB::scalar('select staff_email_in_use(?)', [$email]);
+    }
+
+    /** The same check as a form rule. */
+    public static function freeEmailRule(): Closure
+    {
+        return function (string $attribute, mixed $value, Closure $fail): void {
+            if (is_string($value) && self::emailInUse($value)) {
+                $fail(self::oneWorkspaceMessage());
+            }
+        };
+    }
+
+    public static function oneWorkspaceMessage(): string
+    {
+        return __('This email is already used by office staff in a workspace. Each office email can belong to one workspace only.');
     }
 
     public function changeRole(User $user, Role $role, User $actor): User
@@ -89,6 +115,7 @@ final class CreateStaffMember
                 'remember_token' => null,
                 'app_authentication_secret' => null,
                 'app_authentication_recovery_codes' => null,
+                'deactivated_at' => now(), // frees the email for another workspace
             ])->save();
             DB::table('sessions')->where('user_id', $user->id)->delete(); // signed out everywhere, immediately
             $this->audit->log('team.access_removed', $user);

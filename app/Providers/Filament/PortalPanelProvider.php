@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Auth\Login;
+use App\Filament\Portal\Auth\JoinWorkspacePage;
 use App\Filament\Portal\Pages\Dashboard;
 use App\Http\Middleware\ResolveTenant;
 use App\Providers\Filament\Concerns\ConfiguresPanel;
@@ -13,6 +14,7 @@ use Filament\PanelProvider;
 use Filament\Support\Enums\Width;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Route;
 
 /**
  * Freelancer Portal: a freelancer sees only their own profile, assignments, timesheets and payments.
@@ -26,9 +28,12 @@ class PortalPanelProvider extends PanelProvider
         return $this->configure($panel, ResolveTenant::class)
             ->id('portal')
             ->path('{workspace}/portal')
-            ->authGuard('web')
+            ->authGuard('portal')
+            ->authPasswordBroker('portal_users')
             ->login(Login::class)
             ->passwordReset()
+            ->routes(fn () => Route::get('join/{token}', JoinWorkspacePage::class)->name('join')->middleware('throttle:60,1'))
+            ->renderHook(PanelsRenderHook::TOPBAR_LOGO_AFTER, fn (): View => view('filament.portal.workspace-switch'))
             ->topNavigation()
             ->sidebarCollapsibleOnDesktop(false)
             ->renderHook(PanelsRenderHook::BODY_END, fn (): View => view('filament.portal.tab-bar'))

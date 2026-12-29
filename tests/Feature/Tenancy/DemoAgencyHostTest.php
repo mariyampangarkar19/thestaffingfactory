@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Tenancy;
 
+use Illuminate\Support\Facades\Auth;
 use Tests\TestCase;
 
 /**
@@ -58,6 +59,7 @@ class DemoAgencyHostTest extends TestCase
 
         $this->get($this->tenantUrl($tenant, 'home'))->assertRedirectContains('/tsf/crm/login');
         $this->actingAs($staff)->get($this->tenantUrl($tenant, 'home'))->assertRedirectContains('/tsf/crm');
-        $this->actingAs($freelancer)->get($this->tenantUrl($tenant, 'home'))->assertRedirectContains('/tsf/portal');
+        Auth::forgetGuards();
+        $this->actingAs($freelancer, 'portal')->get($this->tenantUrl($tenant, 'home'))->assertRedirectContains('/tsf/portal');
     }
 }

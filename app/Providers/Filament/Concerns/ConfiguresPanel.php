@@ -3,6 +3,7 @@
 namespace App\Providers\Filament\Concerns;
 
 use App\Filament\Auth\Login;
+use App\Filament\Portal\Auth\JoinWorkspacePage;
 use App\Filament\Support\InitialsAvatarProvider;
 use App\Http\Controllers\CompleteTourController;
 use App\Http\Controllers\SwitchLanguageController;
@@ -45,6 +46,7 @@ trait ConfiguresPanel
     /** Sign-in and password pages: these get the branded side panel. */
     private const AUTH_PAGES = [
         Login::class,
+        JoinWorkspacePage::class,
         RequestPasswordReset::class,
         ResetPassword::class,
     ];

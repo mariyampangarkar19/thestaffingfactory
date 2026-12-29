@@ -4,7 +4,10 @@ namespace App\Filament\Crm\Resources\FreelancerProfiles\Pages;
 
 use App\Actions\Freelancers\FreelancerListFile;
 use App\Filament\Crm\Resources\FreelancerProfiles\FreelancerProfileResource;
+use App\Filament\Crm\Resources\Invitations\InvitationResource;
+use App\Models\WorkspaceInvitation;
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\CreateAction;
 use Filament\Forms\Components\FileUpload;
 use Filament\Notifications\Notification;
@@ -18,14 +21,21 @@ class ListFreelancerProfiles extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            $this->importAction(),
-            Action::make('export')
-                ->label(__('Export list'))
-                ->icon('heroicon-o-arrow-down-tray')
-                ->color('gray')
-                ->visible(fn () => auth()->user()?->can('freelancers.view') ?? false)
-                ->action(fn () => response()->download(app(FreelancerListFile::class)->export(), 'freelancers-'.now()->format('Y-m-d').'.xlsx')->deleteFileAfterSend()),
-            CreateAction::make(),
+            ActionGroup::make([
+                Action::make('invitations')
+                    ->label(fn () => __('Open invitations (:count)', ['count' => WorkspaceInvitation::query()->whereNull('accepted_at')->count()]))
+                    ->icon('heroicon-o-envelope-open')
+                    ->url(fn () => InvitationResource::getUrl()),
+                $this->importAction(),
+                Action::make('export')
+                    ->label(__('Export list'))
+                    ->icon('heroicon-o-arrow-down-tray')
+                    ->color('gray')
+                    ->visible(fn () => auth()->user()?->can('freelancers.view') ?? false)
+                    ->action(fn () => response()->download(app(FreelancerListFile::class)->export(), 'freelancers-'.now()->format('Y-m-d').'.xlsx')->deleteFileAfterSend()),
+            ])->label(__('More'))->icon('heroicon-o-ellipsis-vertical')->button()->color('gray'),
+            CreateAction::make()->color('gray'),
+            InvitationResource::inviteAction(),
         ];
     }
 

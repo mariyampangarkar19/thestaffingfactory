@@ -57,6 +57,12 @@ class FreelancerProfile extends Model
         return $this->belongsTo(User::class);
     }
 
+    /** @return HasOne<WorkspaceInvitation, $this> */
+    public function openInvitation(): HasOne
+    {
+        return $this->hasOne(WorkspaceInvitation::class)->whereNull('accepted_at')->where('expires_at', '>', now());
+    }
+
     /** @return BelongsToMany<JobRole, $this> */
     public function jobRoles(): BelongsToMany
     {

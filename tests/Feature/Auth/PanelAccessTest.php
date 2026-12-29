@@ -34,7 +34,7 @@ class PanelAccessTest extends TestCase
         $tenant = $this->createTenant('tsf');
         $freelancer = $this->createUser($tenant, 'freelancer');
 
-        $this->actingAs($freelancer)->get($this->tenantUrl($tenant, 'crm'))->assertForbidden();
+        $this->actingAs($freelancer, 'web')->get($this->tenantUrl($tenant, 'crm'))->assertForbidden();
     }
 
     public function test_staff_session_does_not_work_on_another_agency(): void

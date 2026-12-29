@@ -11,7 +11,8 @@
     },
     "postStartCommand": "nohup bash .devcontainer/start-demo.sh >/dev/null 2>&1 &",
     "forwardPorts": [
-        8000
+        8000,
+        8025
     ],
     "portsAttributes": {
         "8000": {

@@ -45,7 +45,11 @@ class DemoScreensTest extends TestCase
 
         Auth::forgetGuards(); // each sign-in is a new browser session, not the previous test user
 
-        return $this->withSession([Auth::guard('web')->getName() => $user->id, 'password_hash_web' => $user->password]);
+        $this->flushSession();
+
+        return $user->account_id !== null
+            ? $this->withSession([Auth::guard('portal')->getName() => $user->account_id])
+            : $this->withSession([Auth::guard('web')->getName() => $user->id, 'password_hash_web' => $user->password]);
     }
 
     private function inAgency(callable $callback): mixed
@@ -84,6 +88,7 @@ class DemoScreensTest extends TestCase
             'crm/announcements/create',
             'crm/announcements/'.Announcement::query()->value('id').'/edit',
             'crm/documents',
+            'crm/invitations',
             'crm/reports',
         ]);
     }
@@ -117,10 +122,10 @@ class DemoScreensTest extends TestCase
     public function test_freelancer_is_refused_on_every_crm_screen_and_staff_on_the_portal(): void
     {
         foreach ($this->crmPaths() as $path) {
-            $this->signIn('freelancer@demo.test')->get($this->tenantUrl($this->tenant, $path))->assertForbidden();
+            $this->signIn('freelancer@demo.test')->get($this->tenantUrl($this->tenant, $path))->assertRedirect($this->url('crm/login'));
         }
 
-        $this->signIn('owner@demo.test')->get($this->tenantUrl($this->tenant, 'portal'))->assertForbidden();
+        $this->signIn('owner@demo.test')->get($this->tenantUrl($this->tenant, 'portal'))->assertRedirect($this->url('portal/login'));
     }
 
     public function test_roles_only_reach_the_modules_they_are_given(): void

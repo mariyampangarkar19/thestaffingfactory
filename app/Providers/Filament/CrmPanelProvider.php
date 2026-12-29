@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Auth\EditStaffProfile;
 use App\Filament\Auth\Login;
 use App\Filament\Crm\Pages\Dashboard;
 use App\Http\Middleware\ResolveTenant;
@@ -31,7 +32,7 @@ class CrmPanelProvider extends PanelProvider
             ->authGuard('web')
             ->login(Login::class)
             ->passwordReset()
-            ->profile()
+            ->profile(EditStaffProfile::class)
             ->multiFactorAuthentication(
                 [AppAuthentication::make()->recoverable()],
                 isRequired: (bool) config('platform.require_staff_mfa'),

@@ -14,6 +14,7 @@ use App\Models\Shift;
 use App\Models\StaffRequest;
 use App\Models\Timesheet;
 use App\Models\User;
+use App\Models\WorkspaceInvitation;
 use App\Reports\ReportRegistry;
 use App\Support\Branding;
 use App\Tenancy\QueueTenancy;
@@ -21,11 +22,13 @@ use App\Tenancy\TenantContext;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
@@ -47,6 +50,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         QueueTenancy::register();
+
+        // Someone else may have been signed in on this browser before: their password check must not apply to the new person.
+        Event::listen(Login::class, fn (Login $event) => session()->forget('password_hash_'.$event->guard));
 
         // Sections fill the page width; fields inside them form the columns.
         Section::configureUsing(fn (Section $section) => $section->columnSpanFull());
@@ -72,6 +78,7 @@ class AppServiceProvider extends ServiceProvider
         // Store short names instead of PHP class names in polymorphic columns.
         Relation::enforceMorphMap([
             'user' => User::class,
+            'workspace_invitation' => WorkspaceInvitation::class,
             'platform_admin' => PlatformAdmin::class,
             'freelancer_profile' => FreelancerProfile::class,
             'client' => Client::class,

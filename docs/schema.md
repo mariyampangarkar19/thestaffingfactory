@@ -1,6 +1,6 @@
 # Database schema
 
-44 tables. Every agency-owned table has `tenant_id` with forced row-level security (see ADR 0002). Status columns are restricted by database CHECK constraints. IDs are UUIDv7. Times are UTC.
+46 tables. Every agency-owned table has `tenant_id` with forced row-level security (see ADR 0002). Status columns are restricted by database CHECK constraints. IDs are UUIDv7. Times are UTC.
 
 Links between agency-owned tables include `tenant_id`, so a record can only point at a record of the same agency. Shifts with assignments, and assignments with timesheets, cannot be deleted.
 
@@ -9,6 +9,7 @@ Links between agency-owned tables include `tenant_id`, so a record can only poin
 | Table | Purpose |
 |---|---|
 | tenants, tenant_domains | Agencies and the host names that lead to them. App can read only its own row; it finds an agency through the `tenant_by_slug/host/id` functions. |
+| accounts | A freelancer as a person: one email and password, used in every workspace they belong to. A workspace can read only its own members' accounts and can change none. |
 | platform_admins | Super-admins. The web app's database role has no access. |
 | plans | Subscription plans: price, billing period, limits. |
 | platform_settings | General platform settings. |
@@ -18,7 +19,8 @@ Links between agency-owned tables include `tenant_id`, so a record can only poin
 
 | Area | Tables | Notes |
 |---|---|---|
-| Accounts | users, model_has_roles, model_has_permissions, password_reset_tokens, notifications | Staff and freelancers of one agency. |
+| Members | users, model_has_roles, model_has_permissions, password_reset_tokens, notifications | One row per person per workspace. `member_type` is staff (password on the row, one workspace per email) or freelancer (`account_id`, any number of workspaces). |
+| Invitations | workspace_invitations | Freelancers asked to join by email. Holds a hash of the link and of the one-time code. |
 | Subscription | subscriptions, subscription_payments | Agency can read its own; only the platform side writes. |
 | Freelancers | freelancer_profiles, job_roles, freelancer_job_role, quiz_results, freelancer_unavailabilities, freelancer_evaluations | Status: new, screening, approved, rejected, inactive. |
 | Customers | clients, client_contacts | CRM records only; customers never log in. |

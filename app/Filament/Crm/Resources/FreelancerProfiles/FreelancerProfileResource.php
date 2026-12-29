@@ -9,11 +9,14 @@ use App\Enums\FreelancerStatus;
 use App\Filament\Crm\RelationManagers\DocumentsRelationManager;
 use App\Filament\Crm\RelationManagers\NotesRelationManager;
 use App\Filament\Crm\Resources\BaseResource;
+use App\Filament\Crm\Resources\Invitations\InvitationResource;
 use App\Filament\Support\RunsDomainActions;
 use App\Models\FreelancerProfile;
+use App\Models\WorkspaceInvitation;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
+use Filament\Actions\BulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Forms\Components\DatePicker;
@@ -28,6 +31,7 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use UnitEnum;
@@ -135,6 +139,8 @@ class FreelancerProfileResource extends BaseResource
             Section::make(__('Profile'))->columns(3)->columnSpanFull()->schema([
                 TextEntry::make('status')->label(__('Status'))->badge(),
                 TextEntry::make('availability_status')->label(__('Availability'))->badge(),
+                TextEntry::make('portal')->label(__('Portal'))->badge()
+                    ->state(self::portalState(...))->color(fn (FreelancerProfile $record) => $record->user_id !== null ? 'success' : 'gray'),
                 TextEntry::make('quiz')->label(__('Quiz'))->badge()
                     ->state(fn (FreelancerProfile $record) => self::quizLabel($record))
                     ->color(fn (FreelancerProfile $record) => $record->latestQuizResult?->passed ? 'success' : 'danger')
@@ -195,9 +201,33 @@ class FreelancerProfileResource extends BaseResource
                 TrashedFilter::make(),
             ])
             ->recordActions([ViewAction::make()->iconButton(), EditAction::make()->iconButton()])
+            ->toolbarActions([
+                BulkAction::make('invite')->label(__('Invite to the portal'))->icon('heroicon-o-envelope')
+                    ->visible(fn () => auth()->user()->can('create', WorkspaceInvitation::class))
+                    ->requiresConfirmation()
+                    ->modalDescription(__('We email a link to everyone selected who is approved, has an email and has not joined yet.'))
+                    ->deselectRecordsAfterCompletion()
+                    ->action(fn (Collection $records) => InvitationResource::invite($records->filter(self::canBeInvited(...))->keyBy('email')->all())),
+            ])
             ->emptyStateHeading(__('No freelancers yet'))
             ->emptyStateDescription(__('New website registrations appear here.'));
         // No bulk delete: removing personal data is a deliberate, logged action on one record.
+    }
+
+    /** Approved, reachable by email, and not in the portal yet: for example someone from an imported list. */
+    private static function canBeInvited(FreelancerProfile $record): bool
+    {
+        return $record->status === FreelancerStatus::Approved && $record->user_id === null && filled($record->email);
+    }
+
+    /** Whether this person can already sign in to the portal. */
+    private static function portalState(FreelancerProfile $record): string
+    {
+        return match (true) {
+            $record->user_id !== null => __('Joined'),
+            $record->openInvitation !== null => __('Invited on :date', ['date' => $record->openInvitation->sent_at->translatedFormat('j M Y')]),
+            default => __('Not invited yet'),
+        };
     }
 
     public static function recordHeaderActions(): array
@@ -216,12 +246,19 @@ class FreelancerProfileResource extends BaseResource
             Action::make('approve')
                 ->label(__('Approve'))->icon('heroicon-o-check-badge')->color('success')
                 ->requiresConfirmation()
-                ->modalDescription(__('The freelancer gets a portal login and an email to choose a password.'))
+                ->modalDescription(__('They get an email with a link to join the portal.'))
                 ->visible(fn (FreelancerProfile $record) => $may($record) && $record->status !== FreelancerStatus::Approved)
                 ->action(fn (FreelancerProfile $record) => RunsDomainActions::run(
                     fn () => app(ApproveFreelancer::class)->handle($record, auth()->user()),
                     __('Freelancer approved'),
                 )),
+            Action::make('invite')
+                ->label(fn (FreelancerProfile $record) => $record->openInvitation === null ? __('Invite to the portal') : __('Send the invitation again'))
+                ->icon('heroicon-o-envelope')->color('gray')
+                ->requiresConfirmation()
+                ->modalDescription(fn (FreelancerProfile $record) => __('We email a link to :email.', ['email' => $record->email]))
+                ->visible(fn (FreelancerProfile $record) => $may($record) && self::canBeInvited($record))
+                ->action(fn (FreelancerProfile $record) => InvitationResource::invite([$record->email => $record])),
             ActionGroup::make([
                 $status('screening', __('Move to screening'), FreelancerStatus::Screening, 'gray'),
                 $status('reject', __('Reject'), FreelancerStatus::Rejected, 'danger'),

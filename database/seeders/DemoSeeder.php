@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Actions\Freelancers\ApproveFreelancer;
+use App\Actions\Freelancers\JoinWorkspace;
 use App\Actions\Payments\CreatePayment;
 use App\Actions\Payments\MarkPaymentPaid;
 use App\Actions\Platform\ProvisionTenant;
@@ -16,6 +17,7 @@ use App\Enums\RequestChannel;
 use App\Enums\RequestStatus;
 use App\Enums\Role;
 use App\Enums\ShiftStatus;
+use App\Models\Account;
 use App\Models\Announcement;
 use App\Models\Client;
 use App\Models\FreelancerProfile;
@@ -71,6 +73,44 @@ class DemoSeeder extends Seeder
 
             $this->today = CarbonImmutable::now($tenant->timezone ?: 'UTC')->startOfDay();
             DB::transaction(fn () => $this->seedAgency());
+        });
+
+        $this->brendaAlsoWorksForAtlas();
+    }
+
+    /** The portal demo login belongs to both demo agencies, to show switching between workspaces. */
+    private function brendaAlsoWorksForAtlas(): void
+    {
+        $account = Account::findByVerifiedEmail('freelancer@demo.test');
+        $atlas = Tenant::lookupBySlug(DemoSecondAgencySeeder::SLUG);
+
+        if ($account === null || $atlas === null) {
+            return;
+        }
+
+        app(TenantContext::class)->run($atlas, function () use ($account, $atlas): void {
+            if (User::query()->where('email', $account->email)->exists()) {
+                return;
+            }
+
+            $profile = app(JoinWorkspace::class)->add($account)->freelancerProfile;
+            $driver = JobRole::query()->where('slug', 'driver')->firstOrFail();
+            $profile->jobRoles()->attach([$driver->id => ['tenant_id' => $atlas->id]]);
+            $owner = User::query()->where('email', 'owner@atlas.demo.test')->firstOrFail();
+            $day = CarbonImmutable::now($atlas->timezone ?: 'UTC')->startOfDay()->addDays(6);
+
+            $request = app(CreateStaffRequest::class)->handle([
+                'client_id' => Client::query()->where('company_name', 'Tema Port Logistics')->value('id'),
+                'title' => 'New Year delivery round', 'location' => 'Harbour Road, Tema',
+                'starts_on' => $day->toDateString(), 'ends_on' => $day->toDateString(), 'channel' => RequestChannel::Phone,
+            ], [['job_role_id' => $driver->id, 'quantity' => 1]], $owner->id);
+
+            $shift = Shift::query()->create([
+                'staff_request_id' => $request->id, 'staff_request_position_id' => $request->positions()->value('id'),
+                'starts_at' => $day->setTime(7, 0)->utc(), 'ends_at' => $day->setTime(13, 0)->utc(), 'headcount' => 1, 'break_minutes' => 30,
+                'location' => 'Harbour Road, Tema', 'notes' => 'Bring your driving licence. Ask for Mr Quaye at gate 3.', 'status' => ShiftStatus::Confirmed,
+            ]);
+            app(AssignFreelancerToShift::class)->handle($shift, $profile, $owner);
         });
     }
 
@@ -225,8 +265,10 @@ class DemoSeeder extends Seeder
             ]);
 
             if (in_array($status, ['approved', 'inactive'], true)) {
+                $account = Account::findByVerifiedEmail($email)
+                    ?? Account::register(['email' => $email, 'first_name' => $first, 'last_name' => $last, 'phone' => $profile->phone, 'password' => $password]);
+                app(JoinWorkspace::class)->add($account, $profile);
                 app(ApproveFreelancer::class)->handle($profile, $recruiter);
-                $profile->refresh()->user->forceFill(['password' => $password, 'email_verified_at' => now()])->save();
 
                 if ($status === 'inactive') {
                     $profile->forceFill(['status' => FreelancerStatus::Inactive])->save();

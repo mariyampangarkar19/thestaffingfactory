@@ -7,6 +7,7 @@ use App\Models\Tenant;
 use App\Tenancy\TenantContext;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\URL;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -31,6 +32,9 @@ final class ResolveTenant
 
         // Links built anywhere in the request (menus, emails, redirects) stay inside this workspace.
         URL::defaults(['workspace' => $tenant->slug]);
+
+        // The portal has its own sign-in, separate from the CRM, so the address also decides whose session counts.
+        Auth::shouldUse($request->segment(2) === 'portal' ? 'portal' : 'web');
 
         // The route parameter is only needed to find the agency; pages and controllers do not take it.
         $request->route()?->forgetParameter('workspace');

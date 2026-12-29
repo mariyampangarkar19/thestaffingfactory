@@ -72,7 +72,7 @@ class MyDocuments extends Page implements HasTable
                     abort_unless(in_array($type, DocumentType::freelancerUploadable(), true), 403);
 
                     RunsDomainActions::run(fn () => app(StoreDocument::class)->handle(
-                        self::freelancer(), $data['file'], $type, $data['title'] ?? null, true, auth()->id(), $data['expires_on'] ?? null,
+                        self::freelancer(), $data['file'], $type, $data['title'] ?? null, true, auth()->user()->getKey(), $data['expires_on'] ?? null,
                     ), __('Document uploaded'));
                 }),
         ];
@@ -86,7 +86,7 @@ class MyDocuments extends Page implements HasTable
             ->query(fn () => Document::query()
                 ->where('documentable_type', $profile->getMorphClass())
                 ->where('documentable_id', $profile->id)
-                ->where(fn (Builder $q) => $q->where('uploaded_by', auth()->id())->orWhere('visible_to_freelancer', true)))
+                ->where(fn (Builder $q) => $q->where('uploaded_by', auth()->user()->getKey())->orWhere('visible_to_freelancer', true)))
             ->defaultSort('created_at', 'desc')
             ->columns([
                 TextColumn::make('type')->label(__('Type'))->weight('medium'),

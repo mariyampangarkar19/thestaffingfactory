@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\PlatformAdmin;
+use App\Models\PortalUser;
 use App\Models\User;
 
 return [
@@ -44,6 +45,12 @@ return [
             'provider' => 'users',
         ],
 
+        // Freelancers. The session holds their account, so one sign-in works in every workspace they belong to.
+        'portal' => [
+            'driver' => 'session',
+            'provider' => 'portal_users',
+        ],
+
         'platform' => [
             'driver' => 'session',
             'provider' => 'platform_admins',
@@ -71,6 +78,11 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
+        ],
+
+        'portal_users' => [
+            'driver' => 'eloquent',
+            'model' => PortalUser::class,
         ],
 
         'platform_admins' => [
@@ -106,6 +118,13 @@ return [
     'passwords' => [
         'users' => [
             'provider' => 'users',
+            'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
+            'expire' => 60,
+            'throttle' => 60,
+        ],
+
+        'portal_users' => [
+            'provider' => 'portal_users',
             'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
             'expire' => 60,
             'throttle' => 60,

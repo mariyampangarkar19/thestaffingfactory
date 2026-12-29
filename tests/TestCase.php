@@ -2,6 +2,8 @@
 
 namespace Tests;
 
+use App\Actions\Freelancers\JoinWorkspace;
+use App\Models\Account;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Tenancy\TenantContext;
@@ -34,6 +36,7 @@ abstract class TestCase extends BaseTestCase
         $owner = DB::connection('pgsql_owner');
         $owner->statement('TRUNCATE platform_admins, sessions, cache, cache_locks, jobs, failed_jobs');
         $owner->table('tenants')->delete();
+        $owner->table('accounts')->delete();
         app(TenantContext::class)->clear();
     }
 
@@ -51,9 +54,17 @@ abstract class TestCase extends BaseTestCase
     protected function createUser(Tenant $tenant, string $role, array $attributes = []): User
     {
         return app(TenantContext::class)->run($tenant, function () use ($role, $attributes) {
+            if ($role === 'freelancer') {
+                $email = $attributes['email'] ?? 'freelancer-'.Str::lower(Str::random(6)).'@example.com';
+                $account = Account::findByVerifiedEmail($email)
+                    ?? Account::register(['email' => $email, 'first_name' => 'Test', 'last_name' => 'Freelancer', 'password' => 'password-123']);
+
+                return app(JoinWorkspace::class)->add($account);
+            }
+
             $user = User::query()->create([
                 'name' => 'Test '.$role,
-                'email' => $role.'-'.Str::random(6).'@example.com',
+                'email' => $role.'-'.Str::lower(Str::random(6)).'@example.com',
                 'password' => 'password-123',
                 ...$attributes,
             ]);

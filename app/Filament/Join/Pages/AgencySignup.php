@@ -3,6 +3,7 @@
 namespace App\Filament\Join\Pages;
 
 use App\Actions\Platform\RegisterAgency;
+use App\Actions\Team\CreateStaffMember;
 use App\Models\Tenant;
 use Filament\Actions\Action;
 use Filament\Forms\Components\CheckboxList;
@@ -100,7 +101,8 @@ class AgencySignup extends SimplePage
                 Grid::make(2)->schema([
                     TextInput::make('owner_name')->label(__('Your full name'))->required()->maxLength(120),
                     TextInput::make('owner_phone')->label(__('Your phone'))->tel()->maxLength(40),
-                    TextInput::make('owner_email')->label(__('Work email'))->email()->required()->maxLength(190),
+                    TextInput::make('owner_email')->label(__('Work email'))->email()->required()->maxLength(190)
+                        ->rule(CreateStaffMember::freeEmailRule(...)),
                     Select::make('default_locale')->label(__('Language'))->options(['fr' => 'Français', 'en' => 'English'])->required()->native(false),
                     TextInput::make('password')->label(__('Password'))->password()->revealable()->required()
                         ->rule(Password::min(10)->letters()->numbers())->same('password_confirmation'),
@@ -199,7 +201,8 @@ class AgencySignup extends SimplePage
                     ->columns(3)
                     ->schema([
                         TextInput::make('name')->label(__('Name'))->maxLength(120),
-                        TextInput::make('email')->label(__('Email'))->email()->required()->maxLength(190)->distinct(),
+                        TextInput::make('email')->label(__('Email'))->email()->required()->maxLength(190)->distinct()
+                            ->different('data.owner_email', isStatePathAbsolute: true)->rule(CreateStaffMember::freeEmailRule(...)),
                         Select::make('role')->label(__('Role'))->required()->native(false)->default('manager')
                             ->options(['admin' => __('Admin'), 'manager' => __('Manager'), 'staff' => __('Staff'), 'viewer' => __('Read only')]),
                     ]),
