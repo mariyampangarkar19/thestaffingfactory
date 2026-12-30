@@ -17,6 +17,6 @@
         "@laravel/multiplex": "^0.4.1"
     },
     "dependencies": {
-        "@fontsource/poppins": "^5.3.1"
+        "@fontsource/poppins": "^6.0.0"
     }
 }
